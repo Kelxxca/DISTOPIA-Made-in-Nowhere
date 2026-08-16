@@ -1,0 +1,681 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    background: #fff;
+    color: #111;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 20px 30px 15px;
+
+    box-sizing: border-box;
+}
+
+
+/* LOGO */
+
+.header .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 250%;
+
+    margin-bottom: 18px;
+}
+
+.header .logo img {
+    width: 250px;
+    height: auto;
+
+    display: block;
+}
+
+
+
+
+
+/* =========================================
+   PÁGINA FEEDBACK
+========================================= */
+
+.pagina-feedback {
+    width: 100%;
+
+    padding: 90px 25px 100px;
+}
+
+
+
+/* INTRO */
+
+.feedback-intro {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto 60px;
+
+    text-align: center;
+}
+
+.etiqueta {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    padding: 8px 16px;
+
+    background: #111;
+    color: #fff;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+}
+
+.feedback-intro h1 {
+    margin: 0 0 18px;
+
+    font-size: 52px;
+
+    letter-spacing: -2px;
+}
+
+.feedback-intro p {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    color: #666;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+
+/* =========================================
+   CONTENEDOR FORMULARIO
+========================================= */
+
+.formulario-contenedor {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    padding: 45px;
+
+    background: #f5f5f5;
+
+    border-radius: 18px;
+}
+
+
+
+/* =========================================
+   SECCIONES
+========================================= */
+
+.seccion-formulario {
+    padding-bottom: 40px;
+
+    margin-bottom: 40px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.titulo-seccion {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 28px;
+}
+
+.titulo-seccion span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: #111;
+    color: #fff;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+}
+
+.titulo-seccion h2 {
+    margin: 0;
+
+    font-size: 15px;
+
+    letter-spacing: 1px;
+}
+
+
+
+/* =========================================
+   GRID
+========================================= */
+
+.grid-formulario {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.campo label {
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+
+    border: 1px solid #d8d8d8;
+
+    background: #fff;
+
+    border-radius: 8px;
+
+    padding: 14px;
+
+    color: #111;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.campo input,
+.campo select {
+    height: 48px;
+}
+
+.campo textarea {
+    min-height: 160px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #111;
+
+    box-shadow:
+        0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+.campo small {
+    color: #888;
+
+    font-size: 11px;
+}
+
+
+
+/* =========================================
+   ACEPTACIÓN
+========================================= */
+
+.aceptacion {
+    margin: 10px 0 30px;
+}
+
+.aceptacion label {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #555;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.aceptacion input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: #111;
+}
+
+
+
+/* =========================================
+   BOTÓN ENVIAR
+========================================= */
+
+.formulario-final {
+    display: flex;
+    justify-content: center;
+}
+
+.boton-enviar {
+    min-width: 230px;
+
+    padding: 15px 30px;
+
+    background: #111;
+    color: #fff;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.boton-enviar:hover {
+    background: #333;
+
+    transform: translateY(-2px);
+}
+
+
+
+/* =========================================
+   MENSAJE
+========================================= */
+
+.mensaje-formulario {
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    background: #111;
+    color: #fff;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+.mensaje-formulario.mostrar {
+    display: block;
+}
+
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    width: 100%;
+
+    margin-top: 20px;
+
+    background: #111;
+    color: #fff;
+}
+
+.footer-contenido {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 60px 40px;
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 70px;
+
+    box-sizing: border-box;
+}
+
+.footer-columna {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.footer-marca img {
+    width: 130px;
+
+    height: auto;
+
+    margin-bottom: 10px;
+}
+
+.footer-marca p {
+    max-width: 280px;
+
+    margin: 0;
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.footer-columna h3 {
+    margin: 0 0 10px;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+.footer-columna a {
+    color: #aaa;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition: color 0.2s ease;
+}
+
+.footer-columna a:hover {
+    color: #fff;
+}
+
+.footer-linea {
+    width: calc(100% - 80px);
+
+    max-width: 1120px;
+
+    height: 1px;
+
+    margin: 0 auto;
+
+    background: #333;
+}
+
+.footer-inferior {
+    width: 100%;
+
+    padding: 20px 40px;
+
+    text-align: center;
+}
+
+.footer-inferior p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 11px;
+}
+
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .fila-navegacion .menu {
+        min-width: auto;
+    }
+
+    .fila-navegacion .menu li a {
+        padding: 0 20px;
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .fila-navegacion {
+        flex-wrap: wrap;
+    }
+
+    .fila-navegacion .menu {
+        width: 100%;
+
+        overflow-x: auto;
+    }
+
+    .grid-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .formulario-contenedor {
+        padding: 30px 25px;
+    }
+
+    .feedback-intro h1 {
+        font-size: 42px;
+    }
+
+    .footer-contenido {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 35px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .header {
+        padding: 15px;
+    }
+
+    .header .logo img {
+        width: 110px;
+    }
+
+    .fila-navegacion .menu li a {
+        min-height: 45px;
+
+        padding: 0 15px;
+
+        font-size: 11px;
+    }
+
+    .fila-navegacion .iconos {
+        gap: 5px;
+    }
+
+    .pagina-feedback {
+        padding: 60px 15px;
+    }
+
+    .feedback-intro h1 {
+        font-size: 36px;
+    }
+
+    .formulario-contenedor {
+        padding: 25px 18px;
+
+        border-radius: 12px;
+    }
+
+    .footer-contenido {
+        grid-template-columns: 1fr;
+
+        padding: 45px 25px;
+    }
+
+    .footer-linea {
+        width: calc(100% - 50px);
+    }
+
+}
+
+/* =========================================
+   CORRECCIÓN DEFINITIVA DEL FOOTER
+========================================= */
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-feedback {
+    width: 100%;
+    flex: 1 0 auto;
+}
+
+/* EL FONDO NEGRO OCUPA TODA LA PANTALLA */
+
+.footer {
+    position: relative;
+
+    width: 100vw;
+    max-width: none;
+
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+
+    padding: 0;
+
+    background: #111111;
+
+    flex-shrink: 0;
+
+    box-sizing: border-box;
+}
+
+/* CONTENIDO INTERNO CENTRADO */
+
+.footer-contenido {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 60px 40px;
+
+    box-sizing: border-box;
+}
+
+/* PARTE INFERIOR */
+
+.footer-inferior {
+    width: 100%;
+
+    margin: 0;
+    padding: 20px 40px;
+
+    box-sizing: border-box;
+}
+
+.footer-linea {
+    width: calc(100% - 80px);
+
+    max-width: 1120px;
+
+    margin: 0 auto;
+}
+
+/* EVITA QUE OTROS CONTENEDORES CORTEN EL FOOTER */
+
+.footer,
+.footer-contenido,
+.footer-inferior {
+    overflow: visible;
+}
+

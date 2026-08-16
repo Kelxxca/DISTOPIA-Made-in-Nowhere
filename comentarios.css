@@ -1,0 +1,525 @@
+/* =====================================================
+PÁGINA COMENTARIOS DISTOPIA
+===================================================== */
+
+* {
+  box-sizing: border-box;
+  }
+
+body {
+margin: 0;
+font-family: 'Montserrat', sans-serif;
+}
+
+/* =====================================================
+CONTENIDO
+===================================================== */
+
+.pagina-comentarios {
+background: #ffffff;
+min-height: 100vh;
+}
+
+/* =====================================================
+HERO
+===================================================== */
+
+.comentarios-hero {
+padding: 110px 20px 80px;
+text-align: center;
+border-bottom: 1px solid #dddddd;
+}
+
+.comentarios-etiqueta {
+margin: 0 0 20px;
+color: #d90000;
+font-size: 12px;
+font-weight: 800;
+letter-spacing: 4px;
+}
+
+.comentarios-hero h1 {
+margin: 0;
+color: #111111;
+font-size: clamp(40px, 6vw, 80px);
+line-height: .95;
+font-weight: 800;
+letter-spacing: -3px;
+}
+
+.comentarios-hero h1 span {
+color: #d90000;
+}
+
+.comentarios-intro {
+max-width: 550px;
+margin: 30px auto 0;
+color: #777777;
+font-size: 14px;
+line-height: 1.7;
+}
+
+/* =====================================================
+GRID
+===================================================== */
+
+.comentarios-grid {
+max-width: 1250px;
+margin: auto;
+padding: 90px 30px;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+}
+
+/* =====================================================
+TARJETAS
+===================================================== */
+
+.comentario-card {
+padding: 35px;
+min-height: 310px;
+background: #f3f3f3;
+border: 1px solid #dddddd;
+
+
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+
+transition: .3s ease;
+
+
+}
+
+.comentario-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 20px 40px rgba(0,0,0,.12);
+}
+
+/* =====================================================
+SUPERIOR
+===================================================== */
+
+.comentario-superior {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.numero {
+font-size: 12px;
+font-weight: 800;
+color: #999999;
+}
+
+.estrellas {
+color: #d90000;
+font-size: 16px;
+letter-spacing: 2px;
+}
+
+/* =====================================================
+TEXTO
+===================================================== */
+
+.comentario-texto {
+margin: 30px 0;
+color: #333333;
+font-size: 14px;
+line-height: 1.8;
+}
+
+/* =====================================================
+USUARIO
+===================================================== */
+
+.comentario-usuario {
+display: flex;
+align-items: center;
+gap: 14px;
+
+
+padding-top: 20px;
+border-top: 1px solid #dddddd;
+
+
+}
+
+.usuario-inicial {
+width: 44px;
+height: 44px;
+
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+background: #111111;
+color: #ffffff;
+
+border-radius: 50%;
+
+font-size: 14px;
+font-weight: 800;
+
+
+}
+
+.comentario-usuario h3 {
+margin: 0 0 4px;
+color: #111111;
+font-size: 13px;
+font-weight: 800;
+}
+
+.comentario-usuario span {
+color: #888888;
+font-size: 10px;
+}
+
+/* =====================================================
+VOLVER
+===================================================== */
+
+.comentarios-volver {
+padding: 0 30px 100px;
+text-align: center;
+}
+
+.comentarios-volver a {
+display: inline-block;
+
+
+padding: 15px 30px;
+
+background: #111111;
+color: #ffffff;
+
+text-decoration: none;
+
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 1px;
+
+transition: .3s ease;
+
+
+}
+
+.comentarios-volver a:hover {
+background: #d90000;
+}
+
+
+
+/* =====================================================
+DEJAR COMENTARIO
+===================================================== */
+
+.dejar-comentario {
+
+
+max-width: 850px;
+
+margin: 0 auto;
+
+padding: 90px 30px 110px;
+
+border-top: 1px solid #dddddd;
+
+
+}
+
+/* ---------- ENCABEZADO ---------- */
+
+.comentario-form-header {
+
+
+text-align: center;
+
+margin-bottom: 45px;
+
+
+}
+
+.comentario-form-header > p:first-child {
+
+
+margin: 0 0 15px;
+
+color: #d90000;
+
+font-size: 11px;
+
+font-weight: 800;
+
+letter-spacing: 4px;
+
+
+}
+
+.comentario-form-header h2 {
+
+
+margin: 0;
+
+color: #111111;
+
+font-size: 40px;
+
+line-height: 1;
+
+font-weight: 800;
+
+
+}
+
+.comentario-form-header h2 span {
+
+
+color: #d90000;
+
+
+}
+
+.form-descripcion {
+
+
+margin-top: 20px;
+
+color: #777777;
+
+font-size: 13px;
+
+
+}
+
+/* ---------- FORMULARIO ---------- */
+
+.form-comentario {
+
+
+display: flex;
+
+flex-direction: column;
+
+gap: 25px;
+
+
+}
+
+.campo-comentario {
+
+
+position: relative;
+
+display: flex;
+
+flex-direction: column;
+
+gap: 9px;
+
+
+}
+
+.campo-comentario label {
+
+
+color: #111111;
+
+font-size: 11px;
+
+font-weight: 800;
+
+letter-spacing: 1px;
+
+text-transform: uppercase;
+
+
+}
+
+.campo-comentario input,
+.campo-comentario textarea {
+
+
+width: 100%;
+
+padding: 16px;
+
+border: 1px solid #cccccc;
+
+background: #f7f7f7;
+
+color: #111111;
+
+font-family: 'Montserrat', sans-serif;
+
+font-size: 13px;
+
+outline: none;
+
+transition: .3s ease;
+
+
+}
+
+.campo-comentario input:focus,
+.campo-comentario textarea:focus {
+
+
+border-color: #111111;
+
+background: #ffffff;
+
+}
+
+.campo-comentario textarea {
+
+
+min-height: 150px;
+
+resize: vertical;
+
+
+}
+
+/* ---------- CONTADOR ---------- */
+
+#contadorComentario {
+
+
+align-self: flex-end;
+
+margin-top: -4px;
+
+color: #999999;
+
+font-size: 10px;
+
+
+}
+
+/* ---------- BOTÓN ---------- */
+
+.btn-enviar-comentario {
+
+
+align-self: center;
+
+padding: 17px 35px;
+
+border: none;
+
+background: #111111;
+
+color: #ffffff;
+
+font-family: 'Montserrat', sans-serif;
+
+font-size: 11px;
+
+font-weight: 800;
+
+letter-spacing: 1px;
+
+cursor: pointer;
+
+transition: .3s ease;
+
+
+}
+
+.btn-enviar-comentario:hover {
+
+
+background: #d90000;
+
+transform: translateY(-2px);
+
+}
+
+
+
+/* =====================================================
+            SELECTOR DE ESTRELLAS
+===================================================== */
+
+.selector-estrellas {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+
+/* ESTRELLAS */
+
+.selector-estrellas button {
+
+    appearance: none;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    margin: 0;
+
+    width: 40px;
+    height: 40px;
+
+    color: #cccccc;
+
+    font-size: 30px;
+
+    line-height: 40px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        color .15s ease;
+
+}
+
+
+/* AL PASAR EL CURSOR */
+
+.selector-estrellas button:hover {
+
+    color: #d90000;
+
+    transform: scale(1.15);
+
+}
+
+
+/* SELECCIONADA */
+
+.selector-estrellas button.activa {
+
+    color: #d90000 !important;
+
+}
+
+
+/* TEXTO */
+
+#textoEstrellas {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #777777;
+
+    font-size: 11px;
+
+}

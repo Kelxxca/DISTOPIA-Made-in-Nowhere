@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Checkout | DISTOPIA</title>
+
+    <link
+        rel="stylesheet"
+        href="styles.css"
+    >
+
+</head>
+
+
+<body class="checkout-page">
+
+
+<!-- =====================================================
+                    HEADER
+===================================================== -->
+
+<header class="checkout-header">
+
+   <a href="index.html" class="checkout-logo">
+    <img src="iconos/DSTP BLANCO.png" alt="DISTOPIA">
+</a>
+    <span class="checkout-seguro">
+        COMPRA SEGURA
+    </span>
+
+</header>
+
+
+
+<!-- =====================================================
+                    CONTENIDO
+===================================================== -->
+
+<main class="checkout-container">
+
+
+    <!-- =================================================
+                    FORMULARIO
+    ================================================== -->
+
+    <section class="checkout-form">
+
+
+        <div class="checkout-titulo">
+
+            <span>01</span>
+
+            <div>
+
+                <h1>
+                    DATOS DE ENTREGA
+                </h1>
+
+                <p>
+                    Completa tus datos para continuar
+                    con tu compra.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =============================================
+                    DATOS PERSONALES
+        ============================================== -->
+
+        <div class="checkout-card">
+
+            <h2>
+                Información personal
+            </h2>
+
+
+            <div class="grid-2">
+
+
+                <div class="campo">
+
+                    <label for="nombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Tu nombre"
+                        autocomplete="given-name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="apellido">
+                        Apellido
+                    </label>
+
+                    <input
+                        type="text"
+                        id="apellido"
+                        name="apellido"
+                        placeholder="Tu apellido"
+                        autocomplete="family-name"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="correo@ejemplo.com"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="telefono">
+                    Número de teléfono
+                </label>
+
+                <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="300 000 0000"
+                    autocomplete="tel"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =============================================
+                    DIRECCIÓN
+        ============================================== -->
+
+        <div class="checkout-card">
+
+            <h2>
+                Dirección de entrega
+            </h2>
+
+
+            <div class="grid-2">
+
+
+                <div class="campo">
+
+                    <label for="departamento">
+                        Departamento
+                    </label>
+
+                    <select
+                        id="departamento"
+                        required
+                    >
+
+                        <option value="">
+                            Selecciona
+                        </option>
+
+                        <option>
+                            Atlántico
+                        </option>
+
+                        <option>
+                            Antioquia
+                        </option>
+
+                        <option>
+                            Bogotá D.C.
+                        </option>
+
+                        <option>
+                            Bolívar
+                        </option>
+
+                        <option>
+                            Cesar
+                        </option>
+
+                        <option>
+                            Cundinamarca
+                        </option>
+
+                        <option>
+                            Magdalena
+                        </option>
+
+                        <option>
+                            Santander
+                        </option>
+
+                        <option>
+                            Valle del Cauca
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="ciudad">
+                        Ciudad
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ciudad"
+                        placeholder="Barranquilla"
+                        autocomplete="address-level2"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="direccion">
+                    Dirección
+                </label>
+
+                <input
+                    type="text"
+                    id="direccion"
+                    placeholder="Calle 00 # 00-00"
+                    autocomplete="street-address"
+                    required
+                >
+
+            </div>
+
+
+
+            <div class="grid-2">
+
+
+                <div class="campo">
+
+                    <label for="barrio">
+                        Barrio
+                    </label>
+
+                    <input
+                        type="text"
+                        id="barrio"
+                        placeholder="Nombre del barrio"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="codigoPostal">
+                        Código postal
+                    </label>
+
+                    <input
+                        type="text"
+                        id="codigoPostal"
+                        placeholder="080001"
+                        autocomplete="postal-code"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="campo">
+
+                <label for="indicaciones">
+                    Indicaciones adicionales
+                    <span>(opcional)</span>
+                </label>
+
+                <textarea
+                    id="indicaciones"
+                    rows="3"
+                    placeholder="Apartamento, torre, referencia, etc."
+                ></textarea>
+
+            </div>
+
+
+            <div class="envio-gratis-checkout">
+
+
+                <strong>
+                    Envío gratis a toda Colombia
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =============================================
+                    MÉTODO DE PAGO
+        ============================================== -->
+
+        <div class="checkout-titulo metodo-titulo">
+
+            <span>02</span>
+
+            <div>
+
+                <h1>
+                    MÉTODO DE PAGO
+                </h1>
+
+                <p>
+                    Selecciona cómo quieres pagar.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="checkout-card">
+
+            <div
+                class="metodos-pago"
+                id="metodosPago"
+            >
+
+
+                <!-- TARJETA -->
+
+                <label class="pago-item">
+
+                    <input
+                        type="radio"
+                        name="metodoPago"
+                        value="tarjeta"
+                        checked
+                    >
+
+                    <div class="pago-icono pago-logo">
+    <img src="iconos/tarjetas.png" alt="Visa">
+</div>
+
+                    <div class="pago-info">
+
+                        <strong>
+                            Tarjeta de crédito o débito
+                        </strong>
+
+                        <small>
+                            Visa, Mastercard y otras
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+
+                <!-- PSE -->
+
+                <label class="pago-item">
+
+                    <input
+                        type="radio"
+                        name="metodoPago"
+                        value="pse"
+                    >
+
+                   <div class="pago-icono pago-logo">
+    <img src="iconos/pse.png" alt="PSE">
+</div>
+
+                    <div class="pago-info">
+
+                        <strong>
+                            PSE
+                        </strong>
+
+                        <small>
+                            Pago desde tu banco
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+
+                <!-- NEQUI -->
+
+                <label class="pago-item">
+
+                    <input
+                        type="radio"
+                        name="metodoPago"
+                        value="nequi"
+                    >
+
+                  <div class="pago-icono pago-logo">
+    <img src="iconos/nequi.png" alt="Nequi">
+</div>
+                    <div class="pago-info">
+
+                        <strong>
+                            Nequi
+                        </strong>
+
+                        <small>
+                            Pago desde tu celular
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+
+                <!-- CONTRAENTREGA -->
+
+                <label class="pago-item">
+
+                    <input
+                        type="radio"
+                        name="metodoPago"
+                        value="contraentrega"
+                    >
+
+                 <div class="pago-icono pago-logo">
+    <img src="iconos/contraentrega.png" alt="Contraentrega">
+</div>
+
+                    <div class="pago-info">
+
+                        <strong>
+                            Contraentrega
+                        </strong>
+
+                        <small>
+                            Paga al recibir tu pedido
+                        </small>
+
+                    </div>
+
+                </label>
+
+
+            </div>
+
+
+
+            <!-- =========================================
+                    DATOS TARJETA
+            ========================================== -->
+
+            <div
+                class="datos-pago"
+                id="datosTarjeta"
+            >
+
+                <h3>
+                    Datos de la tarjeta
+                </h3>
+
+
+                <div class="campo">
+
+                    <label for="numeroTarjeta">
+                        Número de tarjeta
+                    </label>
+
+                    <input
+                        type="text"
+                        id="numeroTarjeta"
+                        placeholder="0000 0000 0000 0000"
+                        maxlength="19"
+                    >
+
+                </div>
+
+
+                <div class="grid-2">
+
+
+                    <div class="campo">
+
+                        <label for="fechaTarjeta">
+                            Vencimiento
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fechaTarjeta"
+                            placeholder="MM/AA"
+                            maxlength="5"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="cvv">
+                            CVV
+                        </label>
+
+                        <input
+                            type="password"
+                            id="cvv"
+                            placeholder="123"
+                            maxlength="4"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="titular">
+                        Nombre del titular
+                    </label>
+
+                    <input
+                        type="text"
+                        id="titular"
+                        placeholder="Nombre como aparece en la tarjeta"
+                    >
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+                    CONFIRMACIÓN
+        ================================================== -->
+
+        <div class="checkout-card confirmacion-card">
+
+          <div class="terminos-container">
+
+    <label class="terminos">
+
+        <input
+            type="checkbox"
+            id="aceptarTerminos"
+        >
+
+        <span class="checkmark"></span>
+
+        <span class="terminos-texto">
+            Acepto los
+            <a href="#" onclick="return false;">
+                términos y condiciones
+            </a>
+            de compra y confirmo que los datos
+            proporcionados son correctos.
+        </span>
+
+    </label>
+
+</div>
+
+
+            <p
+                id="mensajeCheckout"
+                class="mensaje-checkout"
+            ></p>
+
+
+            <button
+                type="button"
+                id="realizarPedido"
+            >
+
+                CONFIRMAR Y REALIZAR PEDIDO →
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+                    RESUMEN DEL PEDIDO
+    ================================================== -->
+
+    <aside class="checkout-resumen">
+
+        <div class="resumen-card checkout-card">
+
+            <h2>
+                TU PEDIDO
+            </h2>
+
+
+            <div id="checkoutProductos">
+
+                <!-- JS -->
+
+            </div>
+
+
+            <div class="linea-resumen">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="checkoutSubtotal">
+                    $0
+                </strong>
+
+            </div>
+
+
+            <div class="linea-resumen">
+
+                <span>
+                    Descuento
+                </span>
+
+                <strong
+                    id="checkoutDescuento"
+                    class="descuento-verde"
+                >
+                    $0
+                </strong>
+
+            </div>
+
+
+            <div class="linea-resumen">
+
+                <span>
+                    Envío
+                </span>
+
+                <strong class="gratis">
+                    GRATIS
+                </strong>
+
+            </div>
+
+
+            <div class="linea-total">
+
+                <span>
+                    TOTAL
+                </span>
+
+                <strong id="checkoutTotal">
+                    $0
+                </strong>
+
+            </div>
+
+
+            <div class="seguridad-checkout">
+
+                🔒
+
+                <span>
+                    Compra segura y protegida
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+</main>
+
+
+
+<!-- =====================================================
+                    MODAL FINAL
+===================================================== -->
+
+<div
+    class="pedido-modal"
+    id="pedidoModal"
+>
+
+    <div class="pedido-box">
+
+        <div class="check-circle">
+            ✓
+        </div>
+
+        <h2>
+            ¡PEDIDO CONFIRMADO!
+        </h2>
+
+        <p>
+            Gracias por comprar en DISTOPIA.
+        </p>
+
+        <p>
+            Tu número de pedido es:
+        </p>
+
+        <strong
+            class="pedido-numero"
+            id="numeroPedido"
+        >
+        </strong>
+
+
+        <a
+            href="index.html"
+            class="volver-home"
+        >
+            VOLVER A LA TIENDA
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<script src="checkout.js"></script>
+
+</body>
+
+</html>

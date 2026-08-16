@@ -1,0 +1,63 @@
+<!-- CHATBOT DISTOPIA[co] -->
+<div class="distopia-chat">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <!-- Botón para abrir/cerrar -->
+  
+<button class="chat-toggle" id="chatToggle" aria-label="Abrir chat">
+    <img src="./iconos/iconomensaje.png" alt="Abrir chat" class="chat-icon">
+</button>
+
+<!-- Ventana del chatbot -->
+<div class="chat-window" id="chatWindow">
+
+    <!-- Encabezado -->
+    <div class="chat-header">
+        <div class="bot-profile">
+        <div class="bot-avatar">
+    <img src="iconos/isotdstp.png" alt="Chatbot">
+</div>
+
+
+
+                <div>
+                    <h3>DISTOPIA[co]</h3>
+                    <span>
+                        <span class="status-dot"></span>
+                        Disponible
+                    </span>
+                </div>
+            </div>
+
+            <button class="chat-close" id="chatClose">×</button>
+        </div>
+
+        <!-- Mensajes -->
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <!-- Opciones rápidas -->
+        <div class="quick-options" id="quickOptions">
+            <button data-message="Quiero recomendaciones">👕 Recomiéndame algo</button>
+            <button data-message="Quiero armar un outfit">🔥 Armar outfit</button>
+            <button data-message="Necesito ayuda con mi talla">📏 Tallas</button>
+            <button data-message="Quiero saber sobre envíos">📦 Envíos</button>
+        </div>
+
+        <!-- Input -->
+        <div class="chat-input-area">
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Escribe lo que necesitas..."
+                autocomplete="off"
+            >
+
+            <button id="sendMessage" aria-label="Enviar mensaje">
+                ➤
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script src="chatbot.js"></script>

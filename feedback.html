@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | DISTOPIA</title>
+
+    <link rel="stylesheet" href="feedback.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+
+    <header class="header">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <a href="index.html">
+
+                <img
+                    src="img/LOGO DST.png"
+                    alt="DISTOPIA"
+                >
+
+            </a>
+
+        </div>
+
+
+        
+    <!-- =========================================
+         CONTENIDO PQRS
+    ========================================= -->
+
+    <main class="pagina-feedback">
+
+        <section class="feedback-intro">
+
+            <span class="etiqueta">
+                FEEDBACK
+            </span>
+
+            <h1>
+                PQRS
+            </h1>
+
+            <p>
+                Queremos conocer tu experiencia con DISTOPIA.
+                Déjanos tu solicitud, comentario o sugerencia
+                y nuestro equipo podrá revisarla.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================================
+             FORMULARIO
+        ========================================= -->
+
+        <section class="formulario-contenedor">
+
+            <form id="formularioPQRS">
+
+
+                <!-- DATOS DE CONTACTO -->
+
+                <div class="seccion-formulario">
+
+                    <div class="titulo-seccion">
+
+                        <span>01</span>
+
+                        <h2>
+                            DATOS DE CONTACTO
+                        </h2>
+
+                    </div>
+
+
+                    <div class="grid-formulario">
+
+                        <div class="campo">
+
+                            <label for="nombre">
+                                Nombre completo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Tu nombre"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo">
+
+                            <label for="correo">
+                                Correo electrónico
+                            </label>
+
+                            <input
+                                type="email"
+                                id="correo"
+                                name="correo"
+                                placeholder="correo@ejemplo.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo campo-completo">
+
+                            <label for="telefono">
+                                Teléfono
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="telefono"
+                                name="telefono"
+                                placeholder="Tu número de teléfono"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TIPO DE SOLICITUD -->
+
+                <div class="seccion-formulario">
+
+                    <div class="titulo-seccion">
+
+                        <span>02</span>
+
+                        <h2>
+                            TIPO DE SOLICITUD
+                        </h2>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="tipo">
+                            Selecciona una opción
+                        </label>
+
+                        <select
+                            id="tipo"
+                            name="tipo"
+                            required
+                        >
+
+                            <option value="" disabled selected>
+                                Selecciona el tipo de solicitud
+                            </option>
+
+                            <option value="peticion">
+                                Petición
+                            </option>
+
+                            <option value="queja">
+                                Queja
+                            </option>
+
+                            <option value="reclamo">
+                                Reclamo
+                            </option>
+
+                            <option value="sugerencia">
+                                Sugerencia
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- MOTIVO -->
+
+                <div class="seccion-formulario">
+
+                    <div class="titulo-seccion">
+
+                        <span>03</span>
+
+                        <h2>
+                            MOTIVO
+                        </h2>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="motivo">
+                            ¿Cuál es el motivo de tu solicitud?
+                        </label>
+
+                        <select
+                            id="motivo"
+                            name="motivo"
+                            required
+                        >
+
+                            <option value="" disabled selected>
+                                Selecciona un motivo
+                            </option>
+
+                            <option value="producto">
+                                Producto
+                            </option>
+
+                            <option value="pedido">
+                                Pedido
+                            </option>
+
+                            <option value="envio">
+                                Envío
+                            </option>
+
+                            <option value="pago">
+                                Pago
+                            </option>
+
+                            <option value="atencion">
+                                Atención al cliente
+                            </option>
+
+                            <option value="web">
+                                Sitio web
+                            </option>
+
+                            <option value="otro">
+                                Otro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DESCRIPCIÓN -->
+
+                <div class="seccion-formulario">
+
+                    <div class="titulo-seccion">
+
+                        <span>04</span>
+
+                        <h2>
+                            DESCRIPCIÓN
+                        </h2>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="descripcion">
+                            Cuéntanos lo sucedido
+                        </label>
+
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="7"
+                            maxlength="1000"
+                            placeholder="Escribe aquí tu solicitud..."
+                            required
+                        ></textarea>
+
+                        <small>
+                            Máximo 1000 caracteres.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACEPTACIÓN -->
+
+                <div class="aceptacion">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="politica"
+                            required
+                        >
+
+                        <span>
+                            Confirmo que la información proporcionada
+                            es correcta.
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- BOTÓN -->
+
+                <div class="formulario-final">
+
+                    <button
+                        type="submit"
+                        class="boton-enviar"
+                    >
+                        ENVIAR SOLICITUD
+                    </button>
+
+                </div>
+
+
+                <!-- MENSAJE -->
+
+                <div
+                    id="mensajeFormulario"
+                    class="mensaje-formulario"
+                ></div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer class="footer">
+
+        <div class="footer-contenido">
+
+
+            <!-- MARCA -->
+
+            <div class="footer-columna footer-marca">
+
+                <img
+                    src="iconos/distopia footer.png"
+                    alt="DISTOPIA"
+                >
+
+                <p>
+                    Pensada para quienes buscan destacar con prendas
+                auténticas, cómodas y de la mejor calidad. En
+                DISTOPIA[co], no solo diseñamos ropa para la calle,
+                estamos definiendo un nuevo estilo de vida.
+                </p>
+
+            </div>
+
+
+            <!-- AYUDA -->
+
+            <div class="footer-columna">
+
+                <h3>
+                    AYUDA
+                </h3>
+
+                <a href="feedback.html">
+                    Feedback
+                </a>
+
+                <a href="#">
+                    Envíos
+                </a>
+
+                <a href="#">
+                    Cambios y devoluciones
+                </a>
+
+                <a href="#">
+                    Preguntas frecuentes
+                </a>
+
+            </div>
+
+
+            <!-- REDES -->
+
+            <div class="footer-columna">
+
+                <h3>
+                    SÍGUENOS
+                </h3>
+
+                <a href="#">
+                    Instagram
+                </a>
+
+                <a href="#">
+                    TikTok
+                </a>
+
+                <a href="#">
+                    Facebook
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-linea"></div>
+
+
+        <div class="footer-inferior">
+
+            <p>
+                © 2026 DISTOPIA. Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT DEL FORMULARIO
+    ========================================= -->
+
+    <script>
+
+        const formulario =
+            document.getElementById("formularioPQRS");
+
+        const mensaje =
+            document.getElementById("mensajeFormulario");
+
+
+        formulario.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                mensaje.textContent =
+                    "Tu solicitud ha sido registrada correctamente.";
+
+                mensaje.classList.add("mostrar");
+
+                formulario.reset();
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

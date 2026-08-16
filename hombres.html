@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hombres | DISTOPIA | Made in Nowhere</title>
+
+    <link rel="icon" type="image/png" href="iconos/isotdstp.png">
+
+    <!-- CSS ACTUAL -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <!-- FUENTE -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+
+<style>
+/* =====================================================
+   CARRUSELES DE PRODUCTOS - HOMBRES
+===================================================== */
+
+.carrusel-productos {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 25px;
+    box-sizing: border-box;
+}
+
+.carrusel-productos .productos {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+    flex: 1 1 auto !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-behavior: smooth !important;
+    scrollbar-width: none !important;
+    padding: 10px 4px 25px !important;
+    box-sizing: border-box !important;
+}
+
+.carrusel-productos .productos::-webkit-scrollbar {
+    display: none !important;
+}
+
+.carrusel-productos .productos > .card-producto {
+    display: block !important;
+    position: relative !important;
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    width: calc((100% - 60px) / 4) !important;
+    min-width: calc((100% - 60px) / 4) !important;
+    max-width: calc((100% - 60px) / 4) !important;
+    box-sizing: border-box !important;
+}
+
+/* Flechas */
+
+.flecha-carrusel {
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    border: 1px solid #000 !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: .25s ease !important;
+    z-index: 2 !important;
+}
+
+.flecha-carrusel:hover:not(:disabled) {
+    background: #000 !important;
+    color: #fff !important;
+    transform: scale(1.06);
+}
+
+.flecha-carrusel:disabled {
+    opacity: .25 !important;
+    cursor: default !important;
+}
+
+/* Filtros */
+
+.filtros-categorias {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.filtro-categoria {
+    background: transparent;
+    border: 1.5px solid #000;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    cursor: pointer;
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .2s ease;
+}
+
+.filtro-categoria:hover {
+    background: #b40000;
+    border-color: #b40000;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.filtro-categoria.activo {
+    background: #b40000;
+    border-color: #b40000;
+    color: #fff;
+}
+
+.filtro-categoria:active {
+    transform: scale(.96);
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .carrusel-productos .productos > .card-producto {
+        flex-basis: calc((100% - 40px) / 3) !important;
+        width: calc((100% - 40px) / 3) !important;
+        min-width: calc((100% - 40px) / 3) !important;
+        max-width: calc((100% - 40px) / 3) !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .filtros-categorias {
+        gap: 12px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .carrusel-productos {
+        gap: 8px;
+    }
+
+    .carrusel-productos .productos {
+        gap: 12px !important;
+        scroll-snap-type: x mandatory !important;
+    }
+
+    .carrusel-productos .productos > .card-producto {
+        flex-basis: 78% !important;
+        width: 78% !important;
+        min-width: 78% !important;
+        max-width: 78% !important;
+        scroll-snap-align: center !important;
+    }
+
+    .flecha-carrusel {
+        flex-basis: 38px !important;
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 27px !important;
+    }
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                    AUDIO
+===================================================== -->
+
+<button
+    id="btnAudio"
+    class="btn-audio"
+    type="button">
+    🔇
+</button>
+
+<audio id="audioAmbiente" loop>
+
+    <source
+        src="audio/ambientetrap.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- =====================================================
+                AJUSTES DE TEXTO
+===================================================== -->
+
+<button
+    id="btnAjustesTexto"
+    class="btn-ajustes-texto"
+    type="button">
+    ⚙
+</button>
+
+
+<div
+    id="panelAjustesTexto"
+    class="panel-ajustes-texto">
+
+
+    <div class="ajustes-titulo">
+
+        <span>
+            AJUSTES DE TEXTO
+        </span>
+
+        <button
+            id="cerrarAjustes"
+            type="button">
+            ×
+        </button>
+
+    </div>
+
+
+    <div class="ajuste-grupo">
+
+        <p>
+            TAMAÑO DEL TEXTO
+        </p>
+
+        <div class="ajuste-controles">
+
+            <button
+                id="textoMenos"
+                type="button">
+                A−
+            </button>
+
+            <span id="tamanoActual">
+                A
+            </span>
+
+            <button
+                id="textoMas"
+                type="button">
+                A+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="ajuste-grupo">
+
+        <p>
+            ESPACIADO
+        </p>
+
+        <div class="ajuste-controles">
+
+            <button
+                id="espaciadoMenos"
+                type="button">
+                −
+            </button>
+
+            <span>
+                ↕
+            </span>
+
+            <button
+                id="espaciadoMas"
+                type="button">
+                +
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="restablecerTexto"
+        class="btn-restablecer"
+        type="button">
+
+        RESTABLECER
+
+    </button>
+
+</div>
+
+
+
+<!-- =====================================================
+                        HEADER
+===================================================== -->
+
+<header>
+
+
+    <!-- BARRA SUPERIOR -->
+
+    <section class="top-bar">
+
+        <p>
+            ENVÍOS A TODA COLOMBIA ✦
+            ENVÍOS A TODA COLOMBIA ✦
+            ENVÍOS A TODA COLOMBIA ✦
+            ENVÍOS A TODA COLOMBIA
+        </p>
+
+    </section>
+
+
+
+    <!-- LOGO -->
+
+    <section class="logo-header">
+
+        <a href="index.html">
+
+            <img
+                src="img/LOGO DST.png"
+                alt="Logo DISTOPIA">
+
+        </a>
+
+    </section>
+
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="menu-centro">
+
+            <ul class="menu">
+
+
+                <li>
+
+                    <a href="nueva-coleccion.html">
+                        NUEVA COLECCIÓN
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="mujeres.html">
+                        MUJERES
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a
+                        href="hombres.html"
+                        class="activo">
+                        HOMBRES
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="accesorios.html">
+                        ACCESORIOS
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- ICONOS -->
+
+        <div class="nav-icons">
+
+
+            <!-- BUSCAR -->
+
+            <button
+                type="button"
+                class="boton-buscar"
+                id="abrirBuscador">
+
+                <img
+                    src="iconos/buscar.svg"
+                    alt="Buscar">
+
+            </button>
+
+
+            <!-- BUSCADOR -->
+
+            <div
+                class="buscador-panel"
+                id="buscadorPanel">
+
+
+                <div class="buscador-contenedor">
+
+                    <input
+                        type="text"
+                        id="buscador"
+                        class="buscador-input"
+                        placeholder="Buscar productos..."
+                        autocomplete="off">
+
+
+                    <button
+                        type="button"
+                        id="cerrarBusqueda"
+                        class="cerrar-buscador">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="resultadosBusqueda"
+                    class="resultados-busqueda">
+                </div>
+
+
+            </div>
+
+
+
+            <!-- USUARIO -->
+
+            <button
+                type="button"
+                id="usuarioBtn"
+                class="btn-usuario">
+
+                <img
+                    src="iconos/usuario.svg"
+                    alt="Usuario">
+
+            </button>
+
+
+
+            <!-- CARRITO -->
+
+            <button
+                class="btn-carrito"
+                id="abrirCarrito">
+
+                <img
+                    src="iconos/carrito.svg"
+                    alt="Carrito">
+
+                <span id="contadorCarrito">
+                    0
+                </span>
+
+            </button>
+
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+                    CONTENIDO
+===================================================== -->
+
+<main>
+
+
+    <!-- =================================================
+                    ENCABEZADO HOMBRES
+    ================================================== -->
+
+    <section class="nuevos">
+
+
+        <header class="titulo-seccion">
+
+            <h2>
+                [ HOMBRES ]
+            </h2>
+
+        </header>
+
+
+
+        <!-- =================================================
+                    CATEGORÍAS
+        ================================================== -->
+
+        <div class="filtros-categorias">
+
+    <button
+        class="filtro-categoria activo"
+        data-categoria="camisetas"
+        onclick="mostrarCategoria('camisetas')">
+        CAMISETAS
+    </button>
+
+    <button
+        class="filtro-categoria"
+        data-categoria="basicos"
+        onclick="mostrarCategoria('basicos')">
+        BÁSICOS
+    </button>
+
+    <button
+        class="filtro-categoria"
+        data-categoria="jeans"
+        onclick="mostrarCategoria('jeans')">
+        INFERIORES
+    </button>
+
+    <button
+        class="filtro-categoria"
+        data-categoria="hoodies"
+        onclick="mostrarCategoria('hoodies')">
+        HOODIES
+    </button>
+
+</div>
+
+       
+
+        <!-- =================================================
+                    TÍTULO CATEGORÍA
+        ================================================== -->
+
+        <div class="categoria-titulo">
+
+            <h1 id="tituloCategoria">
+                CAMISETAS
+            </h1>
+
+            <p id="contadorCategoria">
+                3 productos
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+                    PRODUCTOS
+        ================================================== -->
+
+        <div class="carrusel-productos">
+
+            <button
+                class="flecha-carrusel flecha-izquierda"
+                id="flechaIzquierda"
+                type="button"
+                aria-label="Productos anteriores">
+                ‹
+            </button>
+
+            <div
+                class="productos"
+                id="productosHombres">
+
+
+
+            <!-- =============================================
+                    CAMISETA AURA
+            ============================================== -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="camisetas"
+
+                data-id="101"
+
+                data-nombre="CAMISETA NEGRA BOXY - AURA DISTÓPICA"
+
+                data-precio="90000"
+
+                data-imagen="img/boxy aura.png"
+
+                data-talla="M"
+
+                data-color="Negro"
+
+                data-stock="12">
+
+
+                <div class="capsula-new">
+
+                    NEW
+
+                </div>
+
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/boxy aura.png"
+                        class="img-principal"
+                        alt="Camiseta Negra Boxy Aura">
+
+                    <img
+                        src="img/boxy aura hover.png"
+                        class="img-hover"
+                        alt="Camiseta Negra Boxy Aura">
+
+                </div>
+
+
+                <div class="info-producto">
+
+                    <h3>
+
+                        CAMISETA NEGRA BOXY -
+                        AURA DISTÓPICA
+
+                    </h3>
+
+
+                    <p class="precio">
+
+                        $90.000
+
+                    </p>
+
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =============================================
+                    CAMISETA CARBÓN
+            ============================================== -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="camisetas"
+
+                data-id="103"
+
+                data-nombre="CAMISETA NEGRA CARBÓN OVERSIZE"
+
+                data-precio="65000"
+
+                data-imagen="img/negra crb.png"
+
+                data-talla="M"
+
+                data-color="Negro"
+
+                data-stock="20">
+
+
+                <div class="capsula-new">
+
+                    NEW
+
+                </div>
+
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/negra crb.png"
+                        class="img-principal"
+                        alt="Camiseta Negra Carbón">
+
+                    <img
+                        src="img/negra crb hover.png"
+                        class="img-hover"
+                        alt="Camiseta Negra Carbón">
+
+                </div>
+
+
+                <div class="info-producto">
+
+                    <h3>
+
+                        CAMISETA NEGRA
+                        CARBÓN OVERSIZE
+
+                    </h3>
+
+
+                    <p class="precio">
+
+                        $65.000
+
+                    </p>
+
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =============================================
+                    CAMISETA HATE AND LOVE
+            ============================================== -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="camisetas"
+
+                data-id="104"
+
+                data-nombre="CAMISETA OFFWHITE - HATE AND LOVE"
+
+                data-precio="60000"
+
+                data-imagen="img/hate and love.png"
+
+                data-talla="M"
+
+                data-color="Off White"
+
+                data-stock="15">
+
+
+                <div class="capsula-new">
+
+                    NEW
+
+                </div>
+
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/hate and love.png"
+                        class="img-principal"
+                        alt="Camiseta Offwhite Hate and Love">
+
+                    <img
+                        src="img/hate and love hover.png"
+                        class="img-hover"
+                        alt="Camiseta Offwhite Hate and Love">
+
+                </div>
+
+
+                <div class="info-producto">
+
+                    <h3>
+
+                        CAMISETA OFFWHITE -
+                        HATE AND LOVE
+
+                    </h3>
+
+
+                    <p class="precio">
+
+                        $60.000
+
+                    </p>
+
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- =============================================
+                    PRODUCTO 04
+            ============================================== -->
+            <article class="card-producto producto-hombre" data-categoria="camisetas" data-id="105" data-nombre="CAMISETA OVERSIZE DISTOPIA 04" data-precio="75000" data-imagen="img/producto-04.png" data-talla="M" data-color="Negro" data-stock="15">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto">
+                    <img src="img/producto-04.png" class="img-principal" alt="Camiseta Oversize Distopia 04">
+                </div>
+                <div class="info-producto">
+                    <h3>CAMISETA OVERSIZE DISTOPIA 04</h3>
+                    <p class="precio">$75.000</p>
+                    <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                </div>
+            </article>
+
+            <!-- PRODUCTO 05 -->
+            <article class="card-producto producto-hombre" data-categoria="camisetas" data-id="106" data-nombre="CAMISETA OVERSIZE DISTOPIA 05" data-precio="80000" data-imagen="img/producto-05.png" data-talla="M" data-color="Blanco" data-stock="15">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto"><img src="img/producto-05.png" class="img-principal" alt="Camiseta Oversize Distopia 05"></div>
+                <div class="info-producto"><h3>CAMISETA OVERSIZE DISTOPIA 05</h3><p class="precio">$80.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+            </article>
+
+            <!-- PRODUCTO 06 -->
+            <article class="card-producto producto-hombre" data-categoria="camisetas" data-id="107" data-nombre="CAMISETA BOXY DISTOPIA 06" data-precio="70000" data-imagen="img/producto-06.png" data-talla="L" data-color="Gris" data-stock="10">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto"><img src="img/producto-06.png" class="img-principal" alt="Camiseta Boxy Distopia 06"></div>
+                <div class="info-producto"><h3>CAMISETA BOXY DISTOPIA 06</h3><p class="precio">$70.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+            </article>
+
+            <!-- PRODUCTO 07 -->
+            <article class="card-producto producto-hombre" data-categoria="camisetas" data-id="108" data-nombre="CAMISETA OVERSIZE DISTOPIA 07" data-precio="85000" data-imagen="img/producto-07.png" data-talla="M" data-color="Negro" data-stock="8">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto"><img src="img/producto-07.png" class="img-principal" alt="Camiseta Oversize Distopia 07"></div>
+                <div class="info-producto"><h3>CAMISETA OVERSIZE DISTOPIA 07</h3><p class="precio">$85.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+            </article>
+
+            <!-- PRODUCTO 08 -->
+            <article class="card-producto producto-hombre" data-categoria="camisetas" data-id="109" data-nombre="CAMISETA BOXY DISTOPIA 08" data-precio="78000" data-imagen="img/producto-08.png" data-talla="XL" data-color="Rojo" data-stock="10">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto"><img src="img/producto-08.png" class="img-principal" alt="Camiseta Boxy Distopia 08"></div>
+                <div class="info-producto"><h3>CAMISETA BOXY DISTOPIA 08</h3><p class="precio">$78.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+            </article>
+
+            <!-- PRODUCTO 09 -->
+            <article class="card-producto producto-hombre" data-categoria="camisetas" data-id="110" data-nombre="CAMISETA OVERSIZE DISTOPIA 09" data-precio="72000" data-imagen="img/producto-09.png" data-talla="M" data-color="Blanco" data-stock="12">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto"><img src="img/producto-09.png" class="img-principal" alt="Camiseta Oversize Distopia 09"></div>
+                <div class="info-producto"><h3>CAMISETA OVERSIZE DISTOPIA 09</h3><p class="precio">$72.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+            </article>
+
+
+                    </div>
+
+            <button
+                class="flecha-carrusel flecha-derecha"
+                id="flechaDerecha"
+                type="button"
+                aria-label="Siguientes productos">
+                ›
+            </button>
+            
+
+        </div>
+
+        <!-- =================================================
+                CARRUSEL BÁSICOS
+================================================== -->
+
+<section
+    class="seccion-categoria"
+    id="seccionBasicos"
+    style="display: none;">
+
+    <div class="carrusel-productos">
+
+        <button
+            class="flecha-carrusel flecha-izquierda"
+            id="flechaBasicosIzquierda"
+            type="button">
+
+            ‹
+
+        </button>
+
+
+        <div
+            class="productos carrusel-basicos"
+            id="productosBasicos">
+
+
+            <!-- BÁSICO 01 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="basicos"
+                data-id="201"
+                data-nombre="BÁSICO OVERSIZE NEGRO"
+                data-precio="55000"
+                data-imagen="img/basico-01.png"
+                data-talla="M"
+                data-color="Negro"
+                data-stock="20">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/basico-01.png"
+                        class="img-principal"
+                        alt="Básico Oversize Negro">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        BÁSICO OVERSIZE
+                        NEGRO
+                    </h3>
+
+                    <p class="precio">
+                        $55.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- BÁSICO 02 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="basicos"
+                data-id="202"
+                data-nombre="BÁSICO OVERSIZE BLANCO"
+                data-precio="55000"
+                data-imagen="img/basico-02.png"
+                data-talla="M"
+                data-color="Blanco"
+                data-stock="20">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/basico-02.png"
+                        class="img-principal"
+                        alt="Básico Oversize Blanco">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        BÁSICO OVERSIZE
+                        BLANCO
+                    </h3>
+
+                    <p class="precio">
+                        $55.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- BÁSICO 03 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="basicos"
+                data-id="203"
+                data-nombre="BÁSICO BOXY GRIS"
+                data-precio="58000"
+                data-imagen="img/basico-03.png"
+                data-talla="M"
+                data-color="Gris"
+                data-stock="15">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/basico-03.png"
+                        class="img-principal"
+                        alt="Básico Boxy Gris">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        BÁSICO BOXY
+                        GRIS
+                    </h3>
+
+                    <p class="precio">
+                        $58.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- BÁSICO 04 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="basicos"
+                data-id="204"
+                data-nombre="BÁSICO BOXY NEGRO"
+                data-precio="58000"
+                data-imagen="img/basico-04.png"
+                data-talla="L"
+                data-color="Negro"
+                data-stock="15">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/basico-04.png"
+                        class="img-principal"
+                        alt="Básico Boxy Negro">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        BÁSICO BOXY
+                        NEGRO
+                    </h3>
+
+                    <p class="precio">
+                        $58.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- BÁSICO 05 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="basicos"
+                data-id="205"
+                data-nombre="BÁSICO RELAXED OFF WHITE"
+                data-precio="60000"
+                data-imagen="img/basico-05.png"
+                data-talla="M"
+                data-color="Off White"
+                data-stock="12">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/basico-05.png"
+                        class="img-principal"
+                        alt="Básico Relaxed Off White">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        BÁSICO RELAXED
+                        OFF WHITE
+                    </h3>
+
+                    <p class="precio">
+                        $60.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- BÁSICO 06 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="basicos"
+                data-id="206"
+                data-nombre="BÁSICO OVERSIZE ROJO"
+                data-precio="60000"
+                data-imagen="img/basico-06.png"
+                data-talla="L"
+                data-color="Rojo"
+                data-stock="10">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/basico-06.png"
+                        class="img-principal"
+                        alt="Básico Oversize Rojo">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        BÁSICO OVERSIZE
+                        ROJO
+                    </h3>
+
+                    <p class="precio">
+                        $60.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <button
+            class="flecha-carrusel flecha-derecha"
+            id="flechaBasicosDerecha"
+            type="button">
+
+            ›
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =================================================
+                    CARRUSEL JEANS
+================================================== -->
+
+<section
+    class="seccion-categoria"
+    id="seccionJeans"
+    style="display: none;">
+
+    <div class="carrusel-productos">
+
+        <button
+            class="flecha-carrusel flecha-izquierda"
+            id="flechaJeansIzquierda"
+            type="button"
+            aria-label="Productos anteriores">
+
+            ‹
+
+        </button>
+
+
+        <div
+            class="productos carrusel-jeans"
+            id="productosJeans">
+
+
+            <!-- JEAN 01 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="jeans"
+                data-id="301"
+                data-nombre="JEAN BAGGY DISTOPIA NEGRO"
+                data-precio="120000"
+                data-imagen="img/jean-01.png"
+                data-talla="32"
+                data-color="Negro"
+                data-stock="10">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/jean-01.png"
+                        class="img-principal"
+                        alt="Jean Baggy Distopia Negro">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        JEAN BAGGY
+                        DISTOPIA NEGRO
+                    </h3>
+
+                    <p class="precio">
+                        $120.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- JEAN 02 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="jeans"
+                data-id="302"
+                data-nombre="JEAN BAGGY BLUE WASH"
+                data-precio="125000"
+                data-imagen="img/jean-02.png"
+                data-talla="32"
+                data-color="Azul"
+                data-stock="10">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/jean-02.png"
+                        class="img-principal"
+                        alt="Jean Baggy Blue Wash">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        JEAN BAGGY
+                        BLUE WASH
+                    </h3>
+
+                    <p class="precio">
+                        $125.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- JEAN 03 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="jeans"
+                data-id="303"
+                data-nombre="JEAN WIDE LEG GRIS"
+                data-precio="130000"
+                data-imagen="img/jean-03.png"
+                data-talla="32"
+                data-color="Gris"
+                data-stock="8">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/jean-03.png"
+                        class="img-principal"
+                        alt="Jean Wide Leg Gris">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        JEAN WIDE LEG
+                        GRIS
+                    </h3>
+
+                    <p class="precio">
+                        $130.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- JEAN 04 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="jeans"
+                data-id="304"
+                data-nombre="JEAN BAGGY FADED"
+                data-precio="125000"
+                data-imagen="img/jean-04.png"
+                data-talla="34"
+                data-color="Azul lavado"
+                data-stock="8">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/jean-04.png"
+                        class="img-principal"
+                        alt="Jean Baggy Faded">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        JEAN BAGGY
+                        FADED
+                    </h3>
+
+                    <p class="precio">
+                        $125.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- JEAN 05 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="jeans"
+                data-id="305"
+                data-nombre="JEAN WIDE LEG NEGRO"
+                data-precio="130000"
+                data-imagen="img/jean-05.png"
+                data-talla="32"
+                data-color="Negro"
+                data-stock="8">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/jean-05.png"
+                        class="img-principal"
+                        alt="Jean Wide Leg Negro">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        JEAN WIDE LEG
+                        NEGRO
+                    </h3>
+
+                    <p class="precio">
+                        $130.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- JEAN 06 -->
+
+            <article
+                class="card-producto producto-hombre"
+                data-categoria="jeans"
+                data-id="306"
+                data-nombre="JEAN BAGGY BLUE DARK"
+                data-precio="135000"
+                data-imagen="img/jean-06.png"
+                data-talla="34"
+                data-color="Azul oscuro"
+                data-stock="8">
+
+                <div class="capsula-new">
+                    NEW
+                </div>
+
+                <div class="imagen-producto">
+
+                    <img
+                        src="img/jean-06.png"
+                        class="img-principal"
+                        alt="Jean Baggy Blue Dark">
+
+                </div>
+
+                <div class="info-producto">
+
+                    <h3>
+                        JEAN BAGGY
+                        BLUE DARK
+                    </h3>
+
+                    <p class="precio">
+                        $135.000
+                    </p>
+
+                    <button
+                        class="btn-comprar agregar-carrito"
+                        type="button">
+
+                        COMPRAR
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <button
+            class="flecha-carrusel flecha-derecha"
+            id="flechaJeansDerecha"
+            type="button"
+            aria-label="Siguientes productos">
+
+            ›
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================================
+                    CARRUSEL HOODIES
+================================================== -->
+
+<section class="seccion-categoria" id="seccionHoodies" style="display:none;">
+
+    <div class="carrusel-productos">
+
+        <button class="flecha-carrusel"
+                id="flechaHoodiesIzquierda"
+                type="button"
+                aria-label="Productos anteriores">‹</button>
+
+        <div class="productos" id="productosHoodies">
+
+            <article class="card-producto producto-hombre"
+                     data-categoria="hoodies" data-id="401"
+                     data-nombre="HOODIE OVERSIZE DISTOPIA NEGRO"
+                     data-precio="160000" data-imagen="img/hoodie-01.png"
+                     data-talla="M" data-color="Negro" data-stock="10">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto">
+                    <img src="img/hoodie-01.png" class="img-principal" alt="Hoodie Oversize Distopia Negro">
+                </div>
+                <div class="info-producto">
+                    <h3>HOODIE OVERSIZE DISTOPIA NEGRO</h3>
+                    <p class="precio">$160.000</p>
+                    <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                </div>
+            </article>
+
+            <article class="card-producto producto-hombre"
+                     data-categoria="hoodies" data-id="402"
+                     data-nombre="HOODIE DISTOPIA ROJO"
+                     data-precio="165000" data-imagen="img/hoodie-02.png"
+                     data-talla="M" data-color="Rojo" data-stock="10">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto">
+                    <img src="img/hoodie-02.png" class="img-principal" alt="Hoodie Distopia Rojo">
+                </div>
+                <div class="info-producto">
+                    <h3>HOODIE DISTOPIA ROJO</h3>
+                    <p class="precio">$165.000</p>
+                    <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                </div>
+            </article>
+
+            <article class="card-producto producto-hombre"
+                     data-categoria="hoodies" data-id="403"
+                     data-nombre="HOODIE OVERSIZE GRIS"
+                     data-precio="155000" data-imagen="img/hoodie-03.png"
+                     data-talla="L" data-color="Gris" data-stock="8">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto">
+                    <img src="img/hoodie-03.png" class="img-principal" alt="Hoodie Oversize Gris">
+                </div>
+                <div class="info-producto">
+                    <h3>HOODIE OVERSIZE GRIS</h3>
+                    <p class="precio">$155.000</p>
+                    <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                </div>
+            </article>
+
+            <article class="card-producto producto-hombre"
+                     data-categoria="hoodies" data-id="404"
+                     data-nombre="HOODIE ZIPPER NEGRO"
+                     data-precio="170000" data-imagen="img/hoodie-04.png"
+                     data-talla="M" data-color="Negro" data-stock="8">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto">
+                    <img src="img/hoodie-04.png" class="img-principal" alt="Hoodie Zipper Negro">
+                </div>
+                <div class="info-producto">
+                    <h3>HOODIE ZIPPER NEGRO</h3>
+                    <p class="precio">$170.000</p>
+                    <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                </div>
+            </article>
+
+            <article class="card-producto producto-hombre"
+                     data-categoria="hoodies" data-id="405"
+                     data-nombre="HOODIE OVERSIZE OFF WHITE"
+                     data-precio="160000" data-imagen="img/hoodie-05.png"
+                     data-talla="L" data-color="Off White" data-stock="8">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto">
+                    <img src="img/hoodie-05.png" class="img-principal" alt="Hoodie Oversize Off White">
+                </div>
+                <div class="info-producto">
+                    <h3>HOODIE OVERSIZE OFF WHITE</h3>
+                    <p class="precio">$160.000</p>
+                    <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                </div>
+            </article>
+
+            <article class="card-producto producto-hombre"
+                     data-categoria="hoodies" data-id="406"
+                     data-nombre="HOODIE GRAPHIC DISTOPIA"
+                     data-precio="175000" data-imagen="img/hoodie-06.png"
+                     data-talla="M" data-color="Negro" data-stock="8">
+                <div class="capsula-new">NEW</div>
+                <div class="imagen-producto">
+                    <img src="img/hoodie-06.png" class="img-principal" alt="Hoodie Graphic Distopia">
+                </div>
+                <div class="info-producto">
+                    <h3>HOODIE GRAPHIC DISTOPIA</h3>
+                    <p class="precio">$175.000</p>
+                    <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                </div>
+            </article>
+
+        </div>
+
+        <button class="flecha-carrusel"
+                id="flechaHoodiesDerecha"
+                type="button"
+                aria-label="Siguientes productos">›</button>
+
+    </div>
+</section>
+
+<!-- =================================================
+                    FEEDBACK
+    ================================================== -->
+
+    <aside class="feedback">
+
+        <button
+            id="botonFeedback"
+            type="button">
+
+            Feedback
+
+        </button>
+
+
+        <div
+            class="feedback-circle"
+            id="feedbackCircle">
+
+            <img
+                src="iconos/feedback.png"
+                alt="Feedback">
+
+        </div>
+
+    </aside>
+
+</main>
+
+
+
+<!-- =====================================================
+                    CARRITO LATERAL
+===================================================== -->
+
+<div
+    class="carrito-lateral"
+    id="carrito">
+
+
+    <div class="carrito-header">
+
+        <h2>
+            MI CARRITO
+        </h2>
+
+
+        <button id="cerrarCarrito">
+
+            &times;
+
+        </button>
+
+    </div>
+
+
+
+    <div class="carrito-contenido">
+
+
+        <div class="carrito-productos">
+
+            <div id="listaCarrito"></div>
+
+        </div>
+
+
+        <div class="carrito-opciones">
+
+
+            <div class="carrito-card">
+
+                <h3>
+                    Código de descuento
+                </h3>
+
+
+                <div class="descuento-box">
+
+                    <input
+                        id="codigoDescuento"
+                        type="text"
+                        placeholder="DISTOPIA10">
+
+
+                    <button id="aplicarDescuento">
+
+                        Aplicar
+
+                    </button>
+
+                </div>
+
+
+                <small id="mensajeDescuento"></small>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <div class="carrito-footer">
+
+
+        <div class="fila">
+
+            <span>
+                Subtotal
+            </span>
+
+            <span id="subtotal">
+                $0
+            </span>
+
+        </div>
+
+
+        <div class="fila">
+
+            <span>
+                Descuento
+            </span>
+
+            <span id="descuento">
+                $0
+            </span>
+
+        </div>
+
+
+        <p class="envio-gratis-carrito">
+
+            Envío GRATIS a toda Colombia
+
+        </p>
+
+
+        <div class="fila total">
+
+            <span>
+                Total
+            </span>
+
+            <span id="totalCompra">
+                $0
+            </span>
+
+        </div>
+
+
+        <button id="finalizarCompra">
+
+            CONTINUAR COMPRA →
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+<div
+    class="overlay-carrito"
+    id="overlayCarrito">
+</div>
+
+
+
+<!-- =====================================================
+                MODAL PRODUCTO
+===================================================== -->
+
+<div
+    class="modal-producto"
+    id="modalProducto">
+
+
+    <div class="modal-contenido">
+
+
+        <button
+            class="cerrar-modal"
+            id="cerrarModal">
+
+            &times;
+
+        </button>
+
+
+        <img
+            id="modalImagen"
+            src=""
+            alt="Producto">
+
+
+        <h2 id="modalNombre"></h2>
+
+        <h3 id="modalPrecio"></h3>
+
+
+        <div class="modal-seccion">
+
+            <p>
+                Selecciona una talla
+            </p>
+
+
+            <div class="tallas">
+
+                <button class="btn-talla activo">
+                    S
+                </button>
+
+                <button class="btn-talla">
+                    M
+                </button>
+
+                <button class="btn-talla">
+                    L
+                </button>
+
+                <button class="btn-talla">
+                    XL
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-seccion">
+
+            <p>
+                Color
+            </p>
+
+
+            <div class="colores">
+
+                <button
+                    class="btn-color negro activo">
+                </button>
+
+                <button
+                    class="btn-color blanco">
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="cantidad-modal">
+
+            <button id="menosCantidad">
+                −
+            </button>
+
+            <span id="cantidadModal">
+                1
+            </span>
+
+            <button id="masCantidad">
+                +
+            </button>
+
+        </div>
+
+
+        <button id="confirmarAgregar">
+
+            AGREGAR AL CARRITO
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                        TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+
+    ✔ Producto agregado al carrito
+
+</div>
+
+
+
+<!-- =====================================================
+                    MODAL USUARIO
+===================================================== -->
+
+<div
+    class="modal-usuario"
+    id="modalUsuario">
+
+
+    <div class="usuario-contenido">
+
+
+        <button
+            type="button"
+            class="cerrar-usuario"
+            id="cerrarUsuario">
+
+            &times;
+
+        </button>
+
+
+        <!-- REGISTRO -->
+
+        <div id="registroUsuario">
+
+            <h2>
+                ¡BIENVENIDO!
+            </h2>
+
+            <p class="usuario-subtitulo">
+
+                Crea tu cuenta en DISTOPIA
+
+            </p>
+
+
+            <form id="formRegistro">
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroNombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registroNombre"
+                        placeholder="Tu nombre"
+                        required>
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registroCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required>
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registroPassword"
+                        placeholder="Crea una contraseña"
+                        required>
+
+                </div>
+
+
+                <p
+                    id="mensajeRegistro"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+
+                    CREAR CUENTA
+
+                </button>
+
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿Ya tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarLogin">
+
+                    Iniciar sesión
+
+                </button>
+
+            </p>
+
+        </div>
+
+
+
+        <!-- LOGIN -->
+
+        <div
+            id="loginUsuario"
+            style="display:none;">
+
+
+            <h2>
+                INICIAR SESIÓN
+            </h2>
+
+
+            <p class="usuario-subtitulo">
+
+                Ingresa a tu cuenta DISTOPIA
+
+            </p>
+
+
+            <form id="formLogin">
+
+
+                <div class="campo-usuario">
+
+                    <label for="loginCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required>
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Tu contraseña"
+                        required>
+
+                </div>
+
+
+                <p
+                    id="mensajeLogin"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+
+                    INICIAR SESIÓN
+
+                </button>
+
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿No tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarRegistro">
+
+                    Crear cuenta
+
+                </button>
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- CUENTA -->
+
+        <div
+            id="cuentaUsuario"
+            style="display:none;">
+
+
+            <h2>
+                MI CUENTA
+            </h2>
+
+
+            <div class="usuario-perfil">
+
+
+                <div class="usuario-avatar">
+
+                    <img
+                        src="iconos/usuario.svg"
+                        alt="Usuario">
+
+                </div>
+
+
+                <h3 id="nombreUsuario">
+                    Usuario
+                </h3>
+
+
+                <p id="correoUsuario">
+                    correo@ejemplo.com
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="cerrarSesion"
+                class="btn-cerrar-sesion">
+
+                CERRAR SESIÓN
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                    FOOTER
+===================================================== -->
+
+<footer>
+
+
+    <section class="footer-contenedor">
+
+
+        <article class="footer-logo">
+
+            <img
+                src="iconos/distopia footer.png"
+                alt="DISTOPIA">
+
+
+            <p>
+
+                Pensada para quienes buscan destacar con
+                prendas auténticas, cómodas y de la mejor
+                calidad. En DISTOPIA[co], no solo diseñamos ropa
+                para la calle, estamos definiendo un nuevo estilo
+                de vida.
+
+            </p>
+
+        </article>
+
+
+
+        <article class="footer-links">
+
+            <h3>
+                ATENCIÓN AL CLIENTE
+            </h3>
+
+
+            <ul>
+
+                <li>
+
+                    <a href="nosotros.html">
+                        Sobre DISTOPIA[co]
+                    </a>
+
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Política de privacidad de datos
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Política de envío, garantía y devolución
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Transparencia de envíos
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Garantía de calce
+                    </a>
+                </li>
+
+            </ul>
+
+        </article>
+
+
+
+        <article class="footer-contacto">
+
+
+            <h3>
+                CONTACTO
+            </h3>
+
+
+            <div class="contacto-item">
+
+                <img
+                    src="iconos/contacto.svg"
+                    alt="Teléfono"
+                    class="contacto-icono">
+
+
+                <a
+                    href="https://wa.me/573017917766"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    +57 301 791 7766
+
+                </a>
+
+            </div>
+
+
+            <div class="contacto-item">
+
+                <img
+                    src="iconos/DSTP.svg"
+                    alt="Correo"
+                    class="contacto-icono">
+
+
+                <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=comuncdst@distopianwwh.com"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    comuncdst@distopianwwh.com
+
+                </a>
+
+            </div>
+
+
+            <div class="footer-linea"></div>
+
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <img
+                        src="iconos/instagram.svg"
+                        alt="Instagram">
+                </a>
+
+
+                <a href="#">
+                    <img
+                        src="iconos/facebook.svg"
+                        alt="Facebook">
+                </a>
+
+
+                <a href="#">
+                    <img
+                        src="iconos/tiktok.svg"
+                        alt="TikTok">
+                </a>
+
+            </div>
+
+
+        </article>
+
+
+    </section>
+
+
+    <section class="copyright">
+
+        <p>
+
+            © 2026 DISTOPIA.
+            Todos los derechos reservados.
+
+        </p>
+
+    </section>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+                    SCRIPTS
+===================================================== -->
+
+<script src="scripts.js"></script>
+
+
+
+<!-- =====================================================
+            FILTRO + CARRUSELES DE CATEGORÍAS HOMBRES
+===================================================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const botones = document.querySelectorAll(".filtro-categoria");
+
+    const categorias = {
+        camisetas: {
+            seccion: null,
+            productos: "productosHombres",
+            izquierda: "flechaIzquierda",
+            derecha: "flechaDerecha"
+        },
+        basicos: {
+            seccion: "seccionBasicos",
+            productos: "productosBasicos",
+            izquierda: "flechaBasicosIzquierda",
+            derecha: "flechaBasicosDerecha"
+        },
+        jeans: {
+            seccion: "seccionJeans",
+            productos: "productosJeans",
+            izquierda: "flechaJeansIzquierda",
+            derecha: "flechaJeansDerecha"
+        },
+        hoodies: {
+            seccion: "seccionHoodies",
+            productos: "productosHoodies",
+            izquierda: "flechaHoodiesIzquierda",
+            derecha: "flechaHoodiesDerecha"
+        }
+    };
+
+    function actualizarFlechas(contenedor, izquierda, derecha) {
+        if (!contenedor || !izquierda || !derecha) return;
+
+        const maxScroll = Math.max(
+            0,
+            contenedor.scrollWidth - contenedor.clientWidth
+        );
+
+        izquierda.disabled = contenedor.scrollLeft <= 2;
+        derecha.disabled =
+            maxScroll <= 2 ||
+            contenedor.scrollLeft >= maxScroll - 2;
+    }
+
+    function prepararCarrusel(productosId, izquierdaId, derechaId) {
+        const contenedor = document.getElementById(productosId);
+        const izquierda = document.getElementById(izquierdaId);
+        const derecha = document.getElementById(derechaId);
+
+        if (!contenedor || !izquierda || !derecha) return;
+
+        function mover(direccion) {
+            const tarjeta = contenedor.querySelector(".card-producto");
+            if (!tarjeta) return;
+
+            const estilo = getComputedStyle(contenedor);
+            const gap = parseFloat(estilo.columnGap || estilo.gap) || 20;
+            const paso = tarjeta.getBoundingClientRect().width + gap;
+
+            contenedor.scrollBy({
+                left: direccion * paso,
+                behavior: "smooth"
+            });
+        }
+
+        izquierda.addEventListener("click", () => mover(-1));
+        derecha.addEventListener("click", () => mover(1));
+
+        contenedor.addEventListener(
+            "scroll",
+            () => actualizarFlechas(contenedor, izquierda, derecha),
+            { passive: true }
+        );
+
+        window.addEventListener("resize", () =>
+            actualizarFlechas(contenedor, izquierda, derecha)
+        );
+
+        requestAnimationFrame(() =>
+            actualizarFlechas(contenedor, izquierda, derecha)
+        );
+    }
+
+    function mostrarCategoria(categoria) {
+        const configuracion = categorias[categoria];
+        if (!configuracion) return;
+
+        Object.keys(categorias).forEach(nombre => {
+            const datos = categorias[nombre];
+
+            if (!datos.seccion) return;
+
+            const seccion = document.getElementById(datos.seccion);
+
+            if (seccion) {
+                seccion.style.display =
+                    nombre === categoria ? "block" : "none";
+            }
+        });
+
+        const productosCamisetas =
+            document.getElementById("productosHombres");
+
+        if (productosCamisetas && productosCamisetas.parentElement) {
+            productosCamisetas.parentElement.style.display =
+                categoria === "camisetas" ? "flex" : "none";
+        }
+
+        botones.forEach(boton => {
+            boton.classList.toggle(
+                "activo",
+                boton.dataset.categoria === categoria
+            );
+        });
+
+        const contenedor =
+            document.getElementById(configuracion.productos);
+
+        if (contenedor) {
+            contenedor.scrollLeft = 0;
+
+            requestAnimationFrame(() => {
+                actualizarFlechas(
+                    contenedor,
+                    document.getElementById(configuracion.izquierda),
+                    document.getElementById(configuracion.derecha)
+                );
+            });
+        }
+    }
+
+    window.mostrarCategoria = mostrarCategoria;
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", () => {
+            mostrarCategoria(boton.dataset.categoria);
+        });
+    });
+
+    prepararCarrusel(
+        "productosHombres",
+        "flechaIzquierda",
+        "flechaDerecha"
+    );
+
+    prepararCarrusel(
+        "productosBasicos",
+        "flechaBasicosIzquierda",
+        "flechaBasicosDerecha"
+    );
+
+    prepararCarrusel(
+        "productosJeans",
+        "flechaJeansIzquierda",
+        "flechaJeansDerecha"
+    );
+
+    prepararCarrusel(
+        "productosHoodies",
+        "flechaHoodiesIzquierda",
+        "flechaHoodiesDerecha"
+    );
+
+    mostrarCategoria("camisetas");
+});
+</script>
+
+
+<!-- =====================================================
+                    FEEDBACK
+===================================================== -->
+
+<script>
+
+const botonFeedback =
+    document.getElementById(
+        "botonFeedback"
+    );
+
+
+const feedbackCircle =
+    document.getElementById(
+        "feedbackCircle"
+    );
+
+
+if (botonFeedback) {
+
+    botonFeedback.addEventListener(
+        "click",
+        function () {
+
+            window.location.href =
+                "feedback.html";
+
+        }
+    );
+
+}
+
+
+if (feedbackCircle) {
+
+    feedbackCircle.addEventListener(
+        "click",
+        function () {
+
+            window.location.href =
+                "feedback.html";
+
+        }
+    );
+
+}
+
+</script>
+
+
+
+<!-- =====================================================
+                    CHATBOT
+===================================================== -->
+
+<div class="distopia-chat">
+
+
+    <button
+        class="chat-toggle"
+        id="chatToggle"
+        aria-label="Abrir chat">
+
+        <img
+            src="iconos/iconomensaje.png"
+            alt="Abrir chat"
+            class="chat-icon">
+
+    </button>
+
+
+    <div
+        class="chat-window"
+        id="chatWindow">
+
+
+        <div class="chat-header">
+
+
+            <div class="bot-profile">
+
+
+                <div class="bot-avatar">
+
+                    <img
+                        src="iconos/isotdstp.png"
+                        alt="DISTOPIA">
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        DISTOPIA[co]
+                    </h3>
+
+                    <span>
+
+                        <span class="status-dot"></span>
+
+                        Disponible
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="chat-close"
+                id="chatClose">
+
+                ×
+
+            </button>
+
+
+        </div>
+
+
+        <div
+            class="chat-messages"
+            id="chatMessages">
+        </div>
+
+
+        <div
+            class="quick-options"
+            id="quickOptions">
+
+
+            <button
+                data-message="Quiero recomendaciones">
+
+                👕 Recomiéndame algo
+
+            </button>
+
+
+            <button
+                data-message="Quiero armar un outfit">
+
+                🔥 Armar outfit
+
+            </button>
+
+
+            <button
+                data-message="Necesito ayuda con mi talla">
+
+                📏 Tallas
+
+            </button>
+
+
+            <button
+                data-message="Quiero saber sobre envíos">
+
+                📦 Envíos
+
+            </button>
+
+
+        </div>
+
+
+        <div class="chat-input-area">
+
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Escribe lo que necesitas..."
+                autocomplete="off">
+
+
+            <button
+                id="sendMessage"
+                aria-label="Enviar mensaje">
+
+                ➤
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script src="chatbot.js"></script>
+
+
+</body>
+
+</html>

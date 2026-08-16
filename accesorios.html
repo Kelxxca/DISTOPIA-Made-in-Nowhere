@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Accesorios | DISTOPIA | Made in Nowhere</title>
+
+    <link rel="icon" type="image/png" href="iconos/isotdstp.png">
+
+    <!-- CSS ACTUAL -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <!-- FUENTE -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+
+<style>
+/* =====================================================
+   CARRUSELES DE PRODUCTOS - HOMBRES
+===================================================== */
+
+.carrusel-productos {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 25px;
+    box-sizing: border-box;
+}
+
+.carrusel-productos .productos {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+    flex: 1 1 auto !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-behavior: smooth !important;
+    scrollbar-width: none !important;
+    padding: 10px 4px 25px !important;
+    box-sizing: border-box !important;
+}
+
+.carrusel-productos .productos::-webkit-scrollbar {
+    display: none !important;
+}
+
+.carrusel-productos .productos > .card-producto {
+    display: block !important;
+    position: relative !important;
+    flex: 0 0 calc((100% - 60px) / 4) !important;
+    width: calc((100% - 60px) / 4) !important;
+    min-width: calc((100% - 60px) / 4) !important;
+    max-width: calc((100% - 60px) / 4) !important;
+    box-sizing: border-box !important;
+}
+
+/* Flechas */
+
+.flecha-carrusel {
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    border: 1px solid #000 !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: .25s ease !important;
+    z-index: 2 !important;
+}
+
+.flecha-carrusel:hover:not(:disabled) {
+    background: #000 !important;
+    color: #fff !important;
+    transform: scale(1.06);
+}
+
+.flecha-carrusel:disabled {
+    opacity: .25 !important;
+    cursor: default !important;
+}
+
+/* Filtros */
+
+.filtros-categorias {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.filtro-categoria {
+    background: transparent;
+    border: 1.5px solid #000;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    cursor: pointer;
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .2s ease;
+}
+
+.filtro-categoria:hover {
+    background: #b40000;
+    border-color: #b40000;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.filtro-categoria.activo {
+    background: #b40000;
+    border-color: #b40000;
+    color: #fff;
+}
+
+.filtro-categoria:active {
+    transform: scale(.96);
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .carrusel-productos .productos > .card-producto {
+        flex-basis: calc((100% - 40px) / 3) !important;
+        width: calc((100% - 40px) / 3) !important;
+        min-width: calc((100% - 40px) / 3) !important;
+        max-width: calc((100% - 40px) / 3) !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .filtros-categorias {
+        gap: 12px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .carrusel-productos {
+        gap: 8px;
+    }
+
+    .carrusel-productos .productos {
+        gap: 12px !important;
+        scroll-snap-type: x mandatory !important;
+    }
+
+    .carrusel-productos .productos > .card-producto {
+        flex-basis: 78% !important;
+        width: 78% !important;
+        min-width: 78% !important;
+        max-width: 78% !important;
+        scroll-snap-align: center !important;
+    }
+
+    .flecha-carrusel {
+        flex-basis: 38px !important;
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 27px !important;
+    }
+}
+
+/* MUJERES ACTIVO: cambia el rectángulo a rojo */
+.menu a.activo {
+    background: #b40000 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+</style>
+
+
+<style>
+/* =====================================================
+   MUJERES - FILTROS Y CARRUSELES
+===================================================== */
+
+.filtros-mujeres {
+    margin-top: 35px;
+}
+
+.seccion-mujer {
+    width: 100%;
+}
+
+.producto-mujer {
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .filtros-mujeres {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}
+</style>
+
+
+<style>
+/* ACCESORIOS ACTIVO: cápsula roja */
+.menu a.activo {
+    background: #b40000 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+</style>
+
+<style>
+.filtros-accesorios {
+    margin-top: 35px;
+}
+
+.seccion-accesorio {
+    width: 100%;
+}
+
+.producto-accesorio {
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .filtros-accesorios {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+                    AUDIO
+===================================================== -->
+
+<button
+    id="btnAudio"
+    class="btn-audio"
+    type="button">
+    🔇
+</button>
+
+<audio id="audioAmbiente" loop>
+
+    <source
+        src="audio/ambientetrap.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- =====================================================
+                AJUSTES DE TEXTO
+===================================================== -->
+
+<button
+    id="btnAjustesTexto"
+    class="btn-ajustes-texto"
+    type="button">
+    ⚙
+</button>
+
+
+<div
+    id="panelAjustesTexto"
+    class="panel-ajustes-texto">
+
+
+    <div class="ajustes-titulo">
+
+        <span>
+            AJUSTES DE TEXTO
+        </span>
+
+        <button
+            id="cerrarAjustes"
+            type="button">
+            ×
+        </button>
+
+    </div>
+
+
+    <div class="ajuste-grupo">
+
+        <p>
+            TAMAÑO DEL TEXTO
+        </p>
+
+        <div class="ajuste-controles">
+
+            <button
+                id="textoMenos"
+                type="button">
+                A−
+            </button>
+
+            <span id="tamanoActual">
+                A
+            </span>
+
+            <button
+                id="textoMas"
+                type="button">
+                A+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="ajuste-grupo">
+
+        <p>
+            ESPACIADO
+        </p>
+
+        <div class="ajuste-controles">
+
+            <button
+                id="espaciadoMenos"
+                type="button">
+                −
+            </button>
+
+            <span>
+                ↕
+            </span>
+
+            <button
+                id="espaciadoMas"
+                type="button">
+                +
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="restablecerTexto"
+        class="btn-restablecer"
+        type="button">
+
+        RESTABLECER
+
+    </button>
+
+</div>
+
+
+
+<!-- =====================================================
+                        HEADER
+===================================================== -->
+
+<header>
+
+
+    <!-- BARRA SUPERIOR -->
+
+    <section class="top-bar">
+
+        <p>
+            ENVÍOS A TODA COLOMBIA ✦
+            ENVÍOS A TODA COLOMBIA ✦
+            ENVÍOS A TODA COLOMBIA ✦
+            ENVÍOS A TODA COLOMBIA
+        </p>
+
+    </section>
+
+
+
+    <!-- LOGO -->
+
+    <section class="logo-header">
+
+        <a href="index.html">
+
+            <img
+                src="img/LOGO DST.png"
+                alt="Logo DISTOPIA">
+
+        </a>
+
+    </section>
+
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="menu-centro">
+
+            <ul class="menu">
+
+
+                <li>
+
+                    <a href="nueva-coleccion.html">
+                        NUEVA COLECCIÓN
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="mujeres.html">MUJERES</a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="hombres.html">HOMBRES</a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="accesorios.html" class="activo">ACCESORIOS</a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- ICONOS -->
+
+        <div class="nav-icons">
+
+
+            <!-- BUSCAR -->
+
+            <button
+                type="button"
+                class="boton-buscar"
+                id="abrirBuscador">
+
+                <img
+                    src="iconos/buscar.svg"
+                    alt="Buscar">
+
+            </button>
+
+
+            <!-- BUSCADOR -->
+
+            <div
+                class="buscador-panel"
+                id="buscadorPanel">
+
+
+                <div class="buscador-contenedor">
+
+                    <input
+                        type="text"
+                        id="buscador"
+                        class="buscador-input"
+                        placeholder="Buscar productos..."
+                        autocomplete="off">
+
+
+                    <button
+                        type="button"
+                        id="cerrarBusqueda"
+                        class="cerrar-buscador">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="resultadosBusqueda"
+                    class="resultados-busqueda">
+                </div>
+
+
+            </div>
+
+
+
+            <!-- USUARIO -->
+
+            <button
+                type="button"
+                id="usuarioBtn"
+                class="btn-usuario">
+
+                <img
+                    src="iconos/usuario.svg"
+                    alt="Usuario">
+
+            </button>
+
+
+
+            <!-- CARRITO -->
+
+            <button
+                class="btn-carrito"
+                id="abrirCarrito">
+
+                <img
+                    src="iconos/carrito.svg"
+                    alt="Carrito">
+
+                <span id="contadorCarrito">
+                    0
+                </span>
+
+            </button>
+
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+                    CONTENIDO
+===================================================== -->
+
+
+
+
+
+
+<main>
+    <section class="nuevos">
+        <header class="titulo-seccion">
+            <h2>[ ACCESORIOS ]</h2>
+        </header>
+
+<section class="seccion-accesorios" id="seccionAccesorios">
+
+    <div class="filtros-categorias filtros-accesorios">
+
+        <button class="filtro-categoria filtro-accesorio activo"
+                data-categoria-accesorio="gorras"
+                type="button">GORRAS</button>
+
+        <button class="filtro-categoria filtro-accesorio"
+                data-categoria-accesorio="panoletas"
+                type="button">PAÑOLETAS</button>
+
+        <button class="filtro-categoria filtro-accesorio"
+                data-categoria-accesorio="collares"
+                type="button">COLLARES</button>
+
+    </div>
+
+    <!-- ================= GORRAS ================= -->
+
+    <section class="seccion-categoria seccion-accesorio"
+             id="seccionGorras">
+
+        <div class="carrusel-productos">
+
+            <button class="flecha-carrusel"
+                    id="flechaGorrasIzquierda"
+                    type="button"
+                    aria-label="Productos anteriores">‹</button>
+
+            <div class="productos" id="productosGorras">
+
+                <article class="card-producto producto-accesorio"
+                         data-categoria="gorras" data-id="601"
+                         data-nombre="GORRA DISTOPIA NEGRA"
+                         data-precio="65000"
+                         data-imagen="img/gorra-01.png"
+                         data-talla="Única" data-color="Negro" data-stock="10">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto">
+                        <img src="img/gorra-01.png" class="img-principal" alt="Gorra Distopia Negra">
+                    </div>
+                    <div class="info-producto">
+                        <h3>GORRA DISTOPIA NEGRA</h3>
+                        <p class="precio">$65.000</p>
+                        <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                    </div>
+                </article>
+
+                <article class="card-producto producto-accesorio"
+                         data-categoria="gorras" data-id="602"
+                         data-nombre="GORRA DISTOPIA ROJA"
+                         data-precio="65000"
+                         data-imagen="img/gorra-02.png"
+                         data-talla="Única" data-color="Rojo" data-stock="10">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto">
+                        <img src="img/gorra-02.png" class="img-principal" alt="Gorra Distopia Roja">
+                    </div>
+                    <div class="info-producto">
+                        <h3>GORRA DISTOPIA ROJA</h3>
+                        <p class="precio">$65.000</p>
+                        <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                    </div>
+                </article>
+
+                <article class="card-producto producto-accesorio"
+                         data-categoria="gorras" data-id="603"
+                         data-nombre="GORRA TRUCKER NEGRA"
+                         data-precio="70000"
+                         data-imagen="img/gorra-03.png"
+                         data-talla="Única" data-color="Negro" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto">
+                        <img src="img/gorra-03.png" class="img-principal" alt="Gorra Trucker Negra">
+                    </div>
+                    <div class="info-producto">
+                        <h3>GORRA TRUCKER NEGRA</h3>
+                        <p class="precio">$70.000</p>
+                        <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                    </div>
+                </article>
+
+                <article class="card-producto producto-accesorio"
+                         data-categoria="gorras" data-id="604"
+                         data-nombre="GORRA WASHED GRIS"
+                         data-precio="70000"
+                         data-imagen="img/gorra-04.png"
+                         data-talla="Única" data-color="Gris" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto">
+                        <img src="img/gorra-04.png" class="img-principal" alt="Gorra Washed Gris">
+                    </div>
+                    <div class="info-producto">
+                        <h3>GORRA WASHED GRIS</h3>
+                        <p class="precio">$70.000</p>
+                        <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                    </div>
+                </article>
+
+                <article class="card-producto producto-accesorio"
+                         data-categoria="gorras" data-id="605"
+                         data-nombre="GORRA LOGO BLANCA"
+                         data-precio="65000"
+                         data-imagen="img/gorra-05.png"
+                         data-talla="Única" data-color="Blanco" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto">
+                        <img src="img/gorra-05.png" class="img-principal" alt="Gorra Logo Blanca">
+                    </div>
+                    <div class="info-producto">
+                        <h3>GORRA LOGO BLANCA</h3>
+                        <p class="precio">$65.000</p>
+                        <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                    </div>
+                </article>
+
+                <article class="card-producto producto-accesorio"
+                         data-categoria="gorras" data-id="606"
+                         data-nombre="GORRA GRAPHIC NEGRA"
+                         data-precio="75000"
+                         data-imagen="img/gorra-06.png"
+                         data-talla="Única" data-color="Negro" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto">
+                        <img src="img/gorra-06.png" class="img-principal" alt="Gorra Graphic Negra">
+                    </div>
+                    <div class="info-producto">
+                        <h3>GORRA GRAPHIC NEGRA</h3>
+                        <p class="precio">$75.000</p>
+                        <button class="btn-comprar agregar-carrito" type="button">COMPRAR</button>
+                    </div>
+                </article>
+
+            </div>
+
+            <button class="flecha-carrusel"
+                    id="flechaGorrasDerecha"
+                    type="button"
+                    aria-label="Siguientes productos">›</button>
+
+        </div>
+    </section>
+
+    <!-- ================= PAÑOLETAS ================= -->
+
+    <section class="seccion-categoria seccion-accesorio"
+             id="seccionPanoletas" style="display:none;">
+
+        <div class="carrusel-productos">
+
+            <button class="flecha-carrusel"
+                    id="flechaPanoletasIzquierda"
+                    type="button">‹</button>
+
+            <div class="productos" id="productosPanoletas">
+
+                <article class="card-producto producto-accesorio" data-categoria="panoletas" data-id="611" data-nombre="PAÑOLETA DISTOPIA NEGRA" data-precio="45000" data-imagen="img/panoleta-01.png" data-talla="Única" data-color="Negro" data-stock="10">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/panoleta-01.png" class="img-principal" alt="Pañolleta Distopia Negra"></div>
+                    <div class="info-producto"><h3>PAÑOLETA DISTOPIA NEGRA</h3><p class="precio">$45.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="panoletas" data-id="612" data-nombre="PAÑOLETA DISTOPIA ROJA" data-precio="45000" data-imagen="img/panoleta-02.png" data-talla="Única" data-color="Rojo" data-stock="10">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/panoleta-02.png" class="img-principal" alt="Pañolleta Distopia Roja"></div>
+                    <div class="info-producto"><h3>PAÑOLETA DISTOPIA ROJA</h3><p class="precio">$45.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="panoletas" data-id="613" data-nombre="PAÑOLETA GRAPHIC BLANCA" data-precio="50000" data-imagen="img/panoleta-03.png" data-talla="Única" data-color="Blanco" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/panoleta-03.png" class="img-principal" alt="Pañolleta Graphic Blanca"></div>
+                    <div class="info-producto"><h3>PAÑOLETA GRAPHIC BLANCA</h3><p class="precio">$50.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="panoletas" data-id="614" data-nombre="PAÑOLETA BANDANA GRIS" data-precio="50000" data-imagen="img/panoleta-04.png" data-talla="Única" data-color="Gris" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/panoleta-04.png" class="img-principal" alt="Pañolleta Bandana Gris"></div>
+                    <div class="info-producto"><h3>PAÑOLETA BANDANA GRIS</h3><p class="precio">$50.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="panoletas" data-id="615" data-nombre="PAÑOLETA LOGO NEGRA" data-precio="55000" data-imagen="img/panoleta-05.png" data-talla="Única" data-color="Negro" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/panoleta-05.png" class="img-principal" alt="Pañolleta Logo Negra"></div>
+                    <div class="info-producto"><h3>PAÑOLETA LOGO NEGRA</h3><p class="precio">$55.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="panoletas" data-id="616" data-nombre="PAÑOLETA CHECKER DISTOPIA" data-precio="55000" data-imagen="img/panoleta-06.png" data-talla="Única" data-color="Negro y blanco" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/panoleta-06.png" class="img-principal" alt="Pañolleta Checker Distopia"></div>
+                    <div class="info-producto"><h3>PAÑOLETA CHECKER DISTOPIA</h3><p class="precio">$55.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+            </div>
+
+            <button class="flecha-carrusel"
+                    id="flechaPanoletasDerecha"
+                    type="button">›</button>
+
+        </div>
+    </section>
+
+    <!-- ================= COLLARES ================= -->
+
+    <section class="seccion-categoria seccion-accesorio"
+             id="seccionCollares" style="display:none;">
+
+        <div class="carrusel-productos">
+
+            <button class="flecha-carrusel"
+                    id="flechaCollaresIzquierda"
+                    type="button">‹</button>
+
+            <div class="productos" id="productosCollares">
+
+                <article class="card-producto producto-accesorio" data-categoria="collares" data-id="621" data-nombre="COLLAR DISTOPIA BLACK" data-precio="60000" data-imagen="img/collar-01.png" data-talla="Única" data-color="Negro" data-stock="10">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/collar-01.png" class="img-principal" alt="Collar Distopia Black"></div>
+                    <div class="info-producto"><h3>COLLAR DISTOPIA BLACK</h3><p class="precio">$60.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="collares" data-id="622" data-nombre="COLLAR CHAIN SILVER" data-precio="65000" data-imagen="img/collar-02.png" data-talla="Única" data-color="Plateado" data-stock="10">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/collar-02.png" class="img-principal" alt="Collar Chain Silver"></div>
+                    <div class="info-producto"><h3>COLLAR CHAIN SILVER</h3><p class="precio">$65.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="collares" data-id="623" data-nombre="COLLAR PENDANT RED" data-precio="70000" data-imagen="img/collar-03.png" data-talla="Única" data-color="Rojo y negro" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/collar-03.png" class="img-principal" alt="Collar Pendant Red"></div>
+                    <div class="info-producto"><h3>COLLAR PENDANT RED</h3><p class="precio">$70.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="collares" data-id="624" data-nombre="COLLAR CHAIN BLACK" data-precio="65000" data-imagen="img/collar-04.png" data-talla="Única" data-color="Negro" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/collar-04.png" class="img-principal" alt="Collar Chain Black"></div>
+                    <div class="info-producto"><h3>COLLAR CHAIN BLACK</h3><p class="precio">$65.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="collares" data-id="625" data-nombre="COLLAR DOG TAG DISTOPIA" data-precio="75000" data-imagen="img/collar-05.png" data-talla="Única" data-color="Plateado" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/collar-05.png" class="img-principal" alt="Collar Dog Tag Distopia"></div>
+                    <div class="info-producto"><h3>COLLAR DOG TAG DISTOPIA</h3><p class="precio">$75.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+                <article class="card-producto producto-accesorio" data-categoria="collares" data-id="626" data-nombre="COLLAR GRAPHIC BLACK" data-precio="70000" data-imagen="img/collar-06.png" data-talla="Única" data-color="Negro" data-stock="8">
+                    <div class="capsula-new">NEW</div>
+                    <div class="imagen-producto"><img src="img/collar-06.png" class="img-principal" alt="Collar Graphic Black"></div>
+                    <div class="info-producto"><h3>COLLAR GRAPHIC BLACK</h3><p class="precio">$70.000</p><button class="btn-comprar agregar-carrito" type="button">COMPRAR</button></div>
+                </article>
+
+            </div>
+
+            <button class="flecha-carrusel"
+                    id="flechaCollaresDerecha"
+                    type="button">›</button>
+
+        </div>
+    </section>
+
+</section>
+
+    </section>
+</main>
+
+
+<!-- =================================================
+                    FEEDBACK
+    ================================================== -->
+
+    <aside class="feedback">
+
+        <button
+            id="botonFeedback"
+            type="button">
+
+            Feedback
+
+        </button>
+
+
+        <div
+            class="feedback-circle"
+            id="feedbackCircle">
+
+            <img
+                src="iconos/feedback.png"
+                alt="Feedback">
+
+        </div>
+
+    </aside>
+
+</main>
+
+
+
+<!-- =====================================================
+                    CARRITO LATERAL
+===================================================== -->
+
+<div
+    class="carrito-lateral"
+    id="carrito">
+
+
+    <div class="carrito-header">
+
+        <h2>
+            MI CARRITO
+        </h2>
+
+
+        <button id="cerrarCarrito">
+
+            &times;
+
+        </button>
+
+    </div>
+
+
+
+    <div class="carrito-contenido">
+
+
+        <div class="carrito-productos">
+
+            <div id="listaCarrito"></div>
+
+        </div>
+
+
+        <div class="carrito-opciones">
+
+
+            <div class="carrito-card">
+
+                <h3>
+                    Código de descuento
+                </h3>
+
+
+                <div class="descuento-box">
+
+                    <input
+                        id="codigoDescuento"
+                        type="text"
+                        placeholder="DISTOPIA10">
+
+
+                    <button id="aplicarDescuento">
+
+                        Aplicar
+
+                    </button>
+
+                </div>
+
+
+                <small id="mensajeDescuento"></small>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <div class="carrito-footer">
+
+
+        <div class="fila">
+
+            <span>
+                Subtotal
+            </span>
+
+            <span id="subtotal">
+                $0
+            </span>
+
+        </div>
+
+
+        <div class="fila">
+
+            <span>
+                Descuento
+            </span>
+
+            <span id="descuento">
+                $0
+            </span>
+
+        </div>
+
+
+        <p class="envio-gratis-carrito">
+
+            Envío GRATIS a toda Colombia
+
+        </p>
+
+
+        <div class="fila total">
+
+            <span>
+                Total
+            </span>
+
+            <span id="totalCompra">
+                $0
+            </span>
+
+        </div>
+
+
+        <button id="finalizarCompra">
+
+            CONTINUAR COMPRA →
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+<div
+    class="overlay-carrito"
+    id="overlayCarrito">
+</div>
+
+
+
+<!-- =====================================================
+                MODAL PRODUCTO
+===================================================== -->
+
+<div
+    class="modal-producto"
+    id="modalProducto">
+
+
+    <div class="modal-contenido">
+
+
+        <button
+            class="cerrar-modal"
+            id="cerrarModal">
+
+            &times;
+
+        </button>
+
+
+        <img
+            id="modalImagen"
+            src=""
+            alt="Producto">
+
+
+        <h2 id="modalNombre"></h2>
+
+        <h3 id="modalPrecio"></h3>
+
+
+        <div class="modal-seccion">
+
+            <p>
+                Selecciona una talla
+            </p>
+
+
+            <div class="tallas">
+
+                <button class="btn-talla activo">
+                    S
+                </button>
+
+                <button class="btn-talla">
+                    M
+                </button>
+
+                <button class="btn-talla">
+                    L
+                </button>
+
+                <button class="btn-talla">
+                    XL
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-seccion">
+
+            <p>
+                Color
+            </p>
+
+
+            <div class="colores">
+
+                <button
+                    class="btn-color negro activo">
+                </button>
+
+                <button
+                    class="btn-color blanco">
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="cantidad-modal">
+
+            <button id="menosCantidad">
+                −
+            </button>
+
+            <span id="cantidadModal">
+                1
+            </span>
+
+            <button id="masCantidad">
+                +
+            </button>
+
+        </div>
+
+
+        <button id="confirmarAgregar">
+
+            AGREGAR AL CARRITO
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                        TOAST
+===================================================== -->
+
+<div
+    class="toast"
+    id="toast">
+
+    ✔ Producto agregado al carrito
+
+</div>
+
+
+
+<!-- =====================================================
+                    MODAL USUARIO
+===================================================== -->
+
+<div
+    class="modal-usuario"
+    id="modalUsuario">
+
+
+    <div class="usuario-contenido">
+
+
+        <button
+            type="button"
+            class="cerrar-usuario"
+            id="cerrarUsuario">
+
+            &times;
+
+        </button>
+
+
+        <!-- REGISTRO -->
+
+        <div id="registroUsuario">
+
+            <h2>
+                ¡BIENVENIDO!
+            </h2>
+
+            <p class="usuario-subtitulo">
+
+                Crea tu cuenta en DISTOPIA
+
+            </p>
+
+
+            <form id="formRegistro">
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroNombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registroNombre"
+                        placeholder="Tu nombre"
+                        required>
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registroCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required>
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registroPassword"
+                        placeholder="Crea una contraseña"
+                        required>
+
+                </div>
+
+
+                <p
+                    id="mensajeRegistro"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+
+                    CREAR CUENTA
+
+                </button>
+
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿Ya tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarLogin">
+
+                    Iniciar sesión
+
+                </button>
+
+            </p>
+
+        </div>
+
+
+
+        <!-- LOGIN -->
+
+        <div
+            id="loginUsuario"
+            style="display:none;">
+
+
+            <h2>
+                INICIAR SESIÓN
+            </h2>
+
+
+            <p class="usuario-subtitulo">
+
+                Ingresa a tu cuenta DISTOPIA
+
+            </p>
+
+
+            <form id="formLogin">
+
+
+                <div class="campo-usuario">
+
+                    <label for="loginCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required>
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Tu contraseña"
+                        required>
+
+                </div>
+
+
+                <p
+                    id="mensajeLogin"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+
+                    INICIAR SESIÓN
+
+                </button>
+
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿No tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarRegistro">
+
+                    Crear cuenta
+
+                </button>
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- CUENTA -->
+
+        <div
+            id="cuentaUsuario"
+            style="display:none;">
+
+
+            <h2>
+                MI CUENTA
+            </h2>
+
+
+            <div class="usuario-perfil">
+
+
+                <div class="usuario-avatar">
+
+                    <img
+                        src="iconos/usuario.svg"
+                        alt="Usuario">
+
+                </div>
+
+
+                <h3 id="nombreUsuario">
+                    Usuario
+                </h3>
+
+
+                <p id="correoUsuario">
+                    correo@ejemplo.com
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="cerrarSesion"
+                class="btn-cerrar-sesion">
+
+                CERRAR SESIÓN
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                    FOOTER
+===================================================== -->
+
+<footer>
+
+
+    <section class="footer-contenedor">
+
+
+        <article class="footer-logo">
+
+            <img
+                src="iconos/distopia footer.png"
+                alt="DISTOPIA">
+
+
+            <p>
+
+                Pensada para quienes buscan destacar con
+                prendas auténticas, cómodas y de la mejor
+                calidad. En DISTOPIA[co], no solo diseñamos ropa
+                para la calle, estamos definiendo un nuevo estilo
+                de vida.
+
+            </p>
+
+        </article>
+
+
+
+        <article class="footer-links">
+
+            <h3>
+                ATENCIÓN AL CLIENTE
+            </h3>
+
+
+            <ul>
+
+                <li>
+
+                    <a href="nosotros.html">
+                        Sobre DISTOPIA[co]
+                    </a>
+
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Política de privacidad de datos
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Política de envío, garantía y devolución
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Transparencia de envíos
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#">
+                        Garantía de calce
+                    </a>
+                </li>
+
+            </ul>
+
+        </article>
+
+
+
+        <article class="footer-contacto">
+
+
+            <h3>
+                CONTACTO
+            </h3>
+
+
+            <div class="contacto-item">
+
+                <img
+                    src="iconos/contacto.svg"
+                    alt="Teléfono"
+                    class="contacto-icono">
+
+
+                <a
+                    href="https://wa.me/573017917766"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    +57 301 791 7766
+
+                </a>
+
+            </div>
+
+
+            <div class="contacto-item">
+
+                <img
+                    src="iconos/DSTP.svg"
+                    alt="Correo"
+                    class="contacto-icono">
+
+
+                <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=comuncdst@distopianwwh.com"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    comuncdst@distopianwwh.com
+
+                </a>
+
+            </div>
+
+
+            <div class="footer-linea"></div>
+
+
+            <div class="footer-social">
+
+                <a href="#">
+                    <img
+                        src="iconos/instagram.svg"
+                        alt="Instagram">
+                </a>
+
+
+                <a href="#">
+                    <img
+                        src="iconos/facebook.svg"
+                        alt="Facebook">
+                </a>
+
+
+                <a href="#">
+                    <img
+                        src="iconos/tiktok.svg"
+                        alt="TikTok">
+                </a>
+
+            </div>
+
+
+        </article>
+
+
+    </section>
+
+
+    <section class="copyright">
+
+        <p>
+
+            © 2026 DISTOPIA.
+            Todos los derechos reservados.
+
+        </p>
+
+    </section>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+                    SCRIPTS
+===================================================== -->
+
+<script src="scripts.js"></script>
+
+
+
+<!-- =====================================================
+            FILTRO + CARRUSELES DE CATEGORÍAS HOMBRES
+===================================================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const botones = document.querySelectorAll(".filtro-categoria");
+
+    const categorias = {
+        camisetas: {
+            seccion: null,
+            productos: "productosHombres",
+            izquierda: "flechaIzquierda",
+            derecha: "flechaDerecha"
+        },
+        basicos: {
+            seccion: "seccionBasicos",
+            productos: "productosBasicos",
+            izquierda: "flechaBasicosIzquierda",
+            derecha: "flechaBasicosDerecha"
+        },
+        jeans: {
+            seccion: "seccionJeans",
+            productos: "productosJeans",
+            izquierda: "flechaJeansIzquierda",
+            derecha: "flechaJeansDerecha"
+        },
+        hoodies: {
+            seccion: "seccionHoodies",
+            productos: "productosHoodies",
+            izquierda: "flechaHoodiesIzquierda",
+            derecha: "flechaHoodiesDerecha"
+        }
+    };
+
+    function actualizarFlechas(contenedor, izquierda, derecha) {
+        if (!contenedor || !izquierda || !derecha) return;
+
+        const maxScroll = Math.max(
+            0,
+            contenedor.scrollWidth - contenedor.clientWidth
+        );
+
+        izquierda.disabled = contenedor.scrollLeft <= 2;
+        derecha.disabled =
+            maxScroll <= 2 ||
+            contenedor.scrollLeft >= maxScroll - 2;
+    }
+
+    function prepararCarrusel(productosId, izquierdaId, derechaId) {
+        const contenedor = document.getElementById(productosId);
+        const izquierda = document.getElementById(izquierdaId);
+        const derecha = document.getElementById(derechaId);
+
+        if (!contenedor || !izquierda || !derecha) return;
+
+        function mover(direccion) {
+            const tarjeta = contenedor.querySelector(".card-producto");
+            if (!tarjeta) return;
+
+            const estilo = getComputedStyle(contenedor);
+            const gap = parseFloat(estilo.columnGap || estilo.gap) || 20;
+            const paso = tarjeta.getBoundingClientRect().width + gap;
+
+            contenedor.scrollBy({
+                left: direccion * paso,
+                behavior: "smooth"
+            });
+        }
+
+        izquierda.addEventListener("click", () => mover(-1));
+        derecha.addEventListener("click", () => mover(1));
+
+        contenedor.addEventListener(
+            "scroll",
+            () => actualizarFlechas(contenedor, izquierda, derecha),
+            { passive: true }
+        );
+
+        window.addEventListener("resize", () =>
+            actualizarFlechas(contenedor, izquierda, derecha)
+        );
+
+        requestAnimationFrame(() =>
+            actualizarFlechas(contenedor, izquierda, derecha)
+        );
+    }
+
+    function mostrarCategoria(categoria) {
+        const configuracion = categorias[categoria];
+        if (!configuracion) return;
+
+        Object.keys(categorias).forEach(nombre => {
+            const datos = categorias[nombre];
+
+            if (!datos.seccion) return;
+
+            const seccion = document.getElementById(datos.seccion);
+
+            if (seccion) {
+                seccion.style.display =
+                    nombre === categoria ? "block" : "none";
+            }
+        });
+
+        const productosCamisetas =
+            document.getElementById("productosHombres");
+
+        if (productosCamisetas && productosCamisetas.parentElement) {
+            productosCamisetas.parentElement.style.display =
+                categoria === "camisetas" ? "flex" : "none";
+        }
+
+        botones.forEach(boton => {
+            boton.classList.toggle(
+                "activo",
+                boton.dataset.categoria === categoria
+            );
+        });
+
+        const contenedor =
+            document.getElementById(configuracion.productos);
+
+        if (contenedor) {
+            contenedor.scrollLeft = 0;
+
+            requestAnimationFrame(() => {
+                actualizarFlechas(
+                    contenedor,
+                    document.getElementById(configuracion.izquierda),
+                    document.getElementById(configuracion.derecha)
+                );
+            });
+        }
+    }
+
+    window.mostrarCategoria = mostrarCategoria;
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", () => {
+            mostrarCategoria(boton.dataset.categoria);
+        });
+    });
+
+    prepararCarrusel(
+        "productosHombres",
+        "flechaIzquierda",
+        "flechaDerecha"
+    );
+
+    prepararCarrusel(
+        "productosBasicos",
+        "flechaBasicosIzquierda",
+        "flechaBasicosDerecha"
+    );
+
+    prepararCarrusel(
+        "productosJeans",
+        "flechaJeansIzquierda",
+        "flechaJeansDerecha"
+    );
+
+    prepararCarrusel(
+        "productosHoodies",
+        "flechaHoodiesIzquierda",
+        "flechaHoodiesDerecha"
+    );
+
+    mostrarCategoria("camisetas");
+});
+</script>
+
+
+<!-- =====================================================
+                    FEEDBACK
+===================================================== -->
+
+<script>
+
+const botonFeedback =
+    document.getElementById(
+        "botonFeedback"
+    );
+
+
+const feedbackCircle =
+    document.getElementById(
+        "feedbackCircle"
+    );
+
+
+if (botonFeedback) {
+
+    botonFeedback.addEventListener(
+        "click",
+        function () {
+
+            window.location.href =
+                "feedback.html";
+
+        }
+    );
+
+}
+
+
+if (feedbackCircle) {
+
+    feedbackCircle.addEventListener(
+        "click",
+        function () {
+
+            window.location.href =
+                "feedback.html";
+
+        }
+    );
+
+}
+
+</script>
+
+
+
+<!-- =====================================================
+                    CHATBOT
+===================================================== -->
+
+<div class="distopia-chat">
+
+
+    <button
+        class="chat-toggle"
+        id="chatToggle"
+        aria-label="Abrir chat">
+
+        <img
+            src="iconos/iconomensaje.png"
+            alt="Abrir chat"
+            class="chat-icon">
+
+    </button>
+
+
+    <div
+        class="chat-window"
+        id="chatWindow">
+
+
+        <div class="chat-header">
+
+
+            <div class="bot-profile">
+
+
+                <div class="bot-avatar">
+
+                    <img
+                        src="iconos/isotdstp.png"
+                        alt="DISTOPIA">
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        DISTOPIA[co]
+                    </h3>
+
+                    <span>
+
+                        <span class="status-dot"></span>
+
+                        Disponible
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="chat-close"
+                id="chatClose">
+
+                ×
+
+            </button>
+
+
+        </div>
+
+
+        <div
+            class="chat-messages"
+            id="chatMessages">
+        </div>
+
+
+        <div
+            class="quick-options"
+            id="quickOptions">
+
+
+            <button
+                data-message="Quiero recomendaciones">
+
+                👕 Recomiéndame algo
+
+            </button>
+
+
+            <button
+                data-message="Quiero armar un outfit">
+
+                🔥 Armar outfit
+
+            </button>
+
+
+            <button
+                data-message="Necesito ayuda con mi talla">
+
+                📏 Tallas
+
+            </button>
+
+
+            <button
+                data-message="Quiero saber sobre envíos">
+
+                📦 Envíos
+
+            </button>
+
+
+        </div>
+
+
+        <div class="chat-input-area">
+
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Escribe lo que necesitas..."
+                autocomplete="off">
+
+
+            <button
+                id="sendMessage"
+                aria-label="Enviar mensaje">
+
+                ➤
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script src="chatbot.js"></script>
+
+
+
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const botonesMujer =
+        document.querySelectorAll(".filtro-mujer");
+
+    const categoriasMujer = {
+        jeans: {
+            seccion: "seccionMujerJeans",
+            productos: "productosMujerJeans",
+            izquierda: "flechaMujerJeansIzquierda",
+            derecha: "flechaMujerJeansDerecha"
+        },
+        skaters: {
+            seccion: "seccionMujerSkaters",
+            productos: "productosMujerSkaters",
+            izquierda: "flechaMujerSkatersIzquierda",
+            derecha: "flechaMujerSkatersDerecha"
+        },
+        tops: {
+            seccion: "seccionMujerTops",
+            productos: "productosMujerTops",
+            izquierda: "flechaMujerTopsIzquierda",
+            derecha: "flechaMujerTopsDerecha"
+        },
+        hoodies: {
+            seccion: "seccionMujerHoodies",
+            productos: "productosMujerHoodies",
+            izquierda: "flechaMujerHoodiesIzquierda",
+            derecha: "flechaMujerHoodiesDerecha"
+        }
+    };
+
+    function actualizarFlechasMujer(contenedor, izquierda, derecha) {
+        if (!contenedor || !izquierda || !derecha) return;
+
+        const maxScroll =
+            Math.max(0, contenedor.scrollWidth - contenedor.clientWidth);
+
+        izquierda.disabled = contenedor.scrollLeft <= 2;
+        derecha.disabled =
+            maxScroll <= 2 ||
+            contenedor.scrollLeft >= maxScroll - 2;
+    }
+
+    function prepararCarruselMujer(productosId, izquierdaId, derechaId) {
+
+        const contenedor = document.getElementById(productosId);
+        const izquierda = document.getElementById(izquierdaId);
+        const derecha = document.getElementById(derechaId);
+
+        if (!contenedor || !izquierda || !derecha) return;
+
+        function mover(direccion) {
+
+            const tarjeta =
+                contenedor.querySelector(".card-producto");
+
+            if (!tarjeta) return;
+
+            const estilo = getComputedStyle(contenedor);
+            const gap =
+                parseFloat(estilo.columnGap || estilo.gap) || 20;
+
+            const paso =
+                tarjeta.getBoundingClientRect().width + gap;
+
+            contenedor.scrollBy({
+                left: direccion * paso,
+                behavior: "smooth"
+            });
+        }
+
+        izquierda.addEventListener("click", () => mover(-1));
+        derecha.addEventListener("click", () => mover(1));
+
+        contenedor.addEventListener(
+            "scroll",
+            () => actualizarFlechasMujer(
+                contenedor, izquierda, derecha
+            ),
+            { passive: true }
+        );
+
+        window.addEventListener("resize", () =>
+            actualizarFlechasMujer(
+                contenedor, izquierda, derecha
+            )
+        );
+
+        requestAnimationFrame(() =>
+            actualizarFlechasMujer(
+                contenedor, izquierda, derecha
+            )
+        );
+    }
+
+    function mostrarCategoriaMujer(categoria) {
+
+        const configuracion =
+            categoriasMujer[categoria];
+
+        if (!configuracion) return;
+
+        Object.keys(categoriasMujer).forEach(nombre => {
+
+            const seccion =
+                document.getElementById(
+                    categoriasMujer[nombre].seccion
+                );
+
+            if (seccion) {
+                seccion.style.display =
+                    nombre === categoria ? "block" : "none";
+            }
+        });
+
+        botonesMujer.forEach(boton => {
+
+            boton.classList.toggle(
+                "activo",
+                boton.dataset.categoriaMujer === categoria
+            );
+        });
+
+        const contenedor =
+            document.getElementById(
+                configuracion.productos
+            );
+
+        if (contenedor) {
+
+            contenedor.scrollLeft = 0;
+
+            requestAnimationFrame(() =>
+                actualizarFlechasMujer(
+                    contenedor,
+                    document.getElementById(
+                        configuracion.izquierda
+                    ),
+                    document.getElementById(
+                        configuracion.derecha
+                    )
+                )
+            );
+        }
+    }
+
+    botonesMujer.forEach(boton => {
+
+        boton.addEventListener("click", () =>
+            mostrarCategoriaMujer(
+                boton.dataset.categoriaMujer
+            )
+        );
+
+    });
+
+    Object.values(categoriasMujer).forEach(configuracion => {
+
+        prepararCarruselMujer(
+            configuracion.productos,
+            configuracion.izquierda,
+            configuracion.derecha
+        );
+
+    });
+
+    mostrarCategoriaMujer("jeans");
+
+});
+</script>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const botonesAccesorio =
+        document.querySelectorAll(".filtro-accesorio");
+
+    const categoriasAccesorio = {
+        gorras: {
+            seccion: "seccionGorras",
+            productos: "productosGorras",
+            izquierda: "flechaGorrasIzquierda",
+            derecha: "flechaGorrasDerecha"
+        },
+        panoletas: {
+            seccion: "seccionPanoletas",
+            productos: "productosPanoletas",
+            izquierda: "flechaPanoletasIzquierda",
+            derecha: "flechaPanoletasDerecha"
+        },
+        collares: {
+            seccion: "seccionCollares",
+            productos: "productosCollares",
+            izquierda: "flechaCollaresIzquierda",
+            derecha: "flechaCollaresDerecha"
+        }
+    };
+
+    function actualizarFlechasAccesorio(contenedor, izquierda, derecha) {
+        if (!contenedor || !izquierda || !derecha) return;
+
+        const maxScroll =
+            Math.max(0, contenedor.scrollWidth - contenedor.clientWidth);
+
+        izquierda.disabled = contenedor.scrollLeft <= 2;
+        derecha.disabled =
+            maxScroll <= 2 ||
+            contenedor.scrollLeft >= maxScroll - 2;
+    }
+
+    function prepararCarruselAccesorio(productosId, izquierdaId, derechaId) {
+        const contenedor = document.getElementById(productosId);
+        const izquierda = document.getElementById(izquierdaId);
+        const derecha = document.getElementById(derechaId);
+
+        if (!contenedor || !izquierda || !derecha) return;
+
+        function mover(direccion) {
+            const tarjeta = contenedor.querySelector(".card-producto");
+            if (!tarjeta) return;
+
+            const estilo = getComputedStyle(contenedor);
+            const gap = parseFloat(estilo.columnGap || estilo.gap) || 20;
+            const paso = tarjeta.getBoundingClientRect().width + gap;
+
+            contenedor.scrollBy({
+                left: direccion * paso,
+                behavior: "smooth"
+            });
+        }
+
+        izquierda.addEventListener("click", () => mover(-1));
+        derecha.addEventListener("click", () => mover(1));
+
+        contenedor.addEventListener(
+            "scroll",
+            () => actualizarFlechasAccesorio(
+                contenedor, izquierda, derecha
+            ),
+            { passive: true }
+        );
+
+        window.addEventListener("resize", () =>
+            actualizarFlechasAccesorio(
+                contenedor, izquierda, derecha
+            )
+        );
+
+        requestAnimationFrame(() =>
+            actualizarFlechasAccesorio(
+                contenedor, izquierda, derecha
+            )
+        );
+    }
+
+    function mostrarCategoriaAccesorio(categoria) {
+        const configuracion = categoriasAccesorio[categoria];
+        if (!configuracion) return;
+
+        Object.keys(categoriasAccesorio).forEach(nombre => {
+            const seccion = document.getElementById(
+                categoriasAccesorio[nombre].seccion
+            );
+
+            if (seccion) {
+                seccion.style.display =
+                    nombre === categoria ? "block" : "none";
+            }
+        });
+
+        botonesAccesorio.forEach(boton => {
+            boton.classList.toggle(
+                "activo",
+                boton.dataset.categoriaAccesorio === categoria
+            );
+        });
+
+        const contenedor = document.getElementById(
+            configuracion.productos
+        );
+
+        if (contenedor) {
+            contenedor.scrollLeft = 0;
+
+            requestAnimationFrame(() =>
+                actualizarFlechasAccesorio(
+                    contenedor,
+                    document.getElementById(configuracion.izquierda),
+                    document.getElementById(configuracion.derecha)
+                )
+            );
+        }
+    }
+
+    botonesAccesorio.forEach(boton => {
+        boton.addEventListener("click", () =>
+            mostrarCategoriaAccesorio(
+                boton.dataset.categoriaAccesorio
+            )
+        );
+    });
+
+    Object.values(categoriasAccesorio).forEach(configuracion => {
+        prepararCarruselAccesorio(
+            configuracion.productos,
+            configuracion.izquierda,
+            configuracion.derecha
+        );
+    });
+
+    mostrarCategoriaAccesorio("gorras");
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISTOPIA | Made in Nowhere</title>
+
+    <link rel="icon" type="image/png" href="iconos/isotdstp.png">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="checkout.css">
+<link rel="stylesheet" href="chatbot.css">
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+   <button
+    id="btnAudio"
+    class="btn-audio"
+    type="button"
+    aria-label="Activar sonido">
+
+    <img
+        id="iconoAudio"
+        src="iconos/sonido off.png"
+        alt="">
+
+</button>
+
+<audio id="audioAmbiente" loop>
+
+    <source
+        src="audio/ambientetrap.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+    <button id="btnAjustesTexto" class="btn-ajustes-texto" type="button">
+    
+    <img
+        src="iconos/accesibilidad.png"
+        alt="Ajustes de texto">
+
+</button>
+
+<div id="panelAjustesTexto" class="panel-ajustes-texto">
+
+    <div class="ajustes-titulo">
+        <span>AJUSTES DE TEXTO</span>
+
+        <button id="cerrarAjustes" type="button">
+            ×
+        </button>
+    </div>
+
+    <div class="ajuste-grupo">
+
+        <p>TAMAÑO DEL TEXTO</p>
+
+        <div class="ajuste-controles">
+
+            <button id="textoMenos" type="button">
+                A−
+            </button>
+
+            <span id="tamanoActual">
+                Aa
+            </span>
+
+            <button id="textoMas" type="button">
+                A+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="ajuste-grupo">
+
+        <p>ESPACIADO</p>
+
+        <div class="ajuste-controles">
+
+            <button id="espaciadoMenos" type="button">
+                −
+            </button>
+
+            <span>
+                ↕
+            </span>
+
+            <button id="espaciadoMas" type="button">
+                +
+            </button>
+
+        </div>
+
+    </div>
+
+    <button
+        id="restablecerTexto"
+        class="btn-restablecer"
+        type="button">
+
+        RESTABLECER
+
+    </button>
+
+</div>
+
+<header>
+
+    <!-- Barra superior -->
+
+    <section class="top-bar">
+
+        <p>
+            ENVÍOS A TODA COLOMBIA ✦ ENVÍOS A TODA COLOMBIA ✦
+            ENVÍOS A TODA COLOMBIA ✦ ENVÍOS A TODA COLOMBIA
+        </p>
+
+    </section>
+
+    <!-- Logo -->
+
+    <section class="logo-header">
+
+        <a href="index.html">
+
+            <img src= "img/LOGO DST.png"
+                 alt="Logo DISTOPIA">
+
+        </a>
+
+    </section>
+
+    <!-- Menú -->
+
+    <nav class="navbar">
+
+      <div class="menu-centro">
+
+    <ul class="menu">
+
+<li>
+    <a href="nueva-coleccion.html">
+        NUEVA COLECCIÓN
+    </a>
+</li>
+
+<li>
+    <a href="mujeres.html">
+        MUJERES
+    </a>
+</li>
+
+<li>
+    <a href="hombres.html">
+        HOMBRES
+    </a>
+</li>
+
+<li>
+    <a href="accesorios.html">
+        ACCESORIOS
+    </a>
+</li>
+
+
+</ul>
+
+</div>
+
+        <div class="nav-icons">
+
+        <button
+    type="button"
+    class="boton-buscar"
+    id="abrirBuscador">
+
+        <img src="iconos/buscar.svg" alt="Buscar">
+
+    </button>
+
+    <!-- BUSCADOR -->
+<div class="buscador-panel" id="buscadorPanel">
+
+    <div class="buscador-contenedor">
+
+        <input
+            type="text"
+            id="buscador"
+            class="buscador-input"
+            placeholder="Buscar productos..."
+            autocomplete="off"
+        >
+
+        <button
+            type="button"
+            id="cerrarBusqueda"
+            class="cerrar-buscador">
+            ×
+        </button>
+
+    </div>
+
+    <div
+        id="resultadosBusqueda"
+        class="resultados-busqueda">
+    </div>
+
+</div>
+
+    <button type="button" id="usuarioBtn" class="btn-usuario">
+    <img src="iconos/usuario.svg" alt="Usuario">
+</button>
+
+            <button class="btn-carrito" id="abrirCarrito">
+
+        <img src="iconos/carrito.svg" alt="Carrito">
+
+        <span id="contadorCarrito">0</span>
+
+    </button>
+
+        </div>
+
+    </nav>
+    
+
+</header>
+
+
+
+    <!-- ===================== -->
+    <!-- CONTENIDO -->
+    <!-- ===================== -->
+
+    <main>
+
+        <!-- HERO -->
+
+       <section class="hero">
+
+    <img class="hero-bg" src="img/nueva colección.png" alt="Colección UTOPIA">
+
+
+    <article class="hero-text">
+
+        <h2>JULIO 2026</h2>
+
+        <h1>
+            NEW<br>
+            DROP
+        </h1>
+
+        <a href="nueva-coleccion.html" class="btn-ver">
+            VER
+        </a>
+
+    </article>
+
+
+</section>
+
+        
+<!-- SECCIÓN VIDEO URBANO -->
+<!-- ===================== -->
+
+<section class="seccion-video">
+
+    <div class="video-header">
+
+        <h2>ROPA URBANA</h2>
+
+        <div class="video-info">
+            <span>60% Algodón</span>
+            <span>•</span>
+            <span>40% Poliéster</span>
+            <span>•</span>
+            <span>Envío Gratis</span>
+        </div>
+
+    </div>
+
+    <div class="video-contenedor">
+
+        <video class="video-urbano" autoplay muted loop playsinline>
+            <source src="video/video home.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+
+    </div>
+
+    <!-- Espacio entre el video y TODO LO NUEVO -->
+    <div class="espacio-video-texto"></div>
+
+</section>
+
+    <!-- BOTÓN FEEDBACK FLOTANTE -->
+
+<aside class="feedback">
+
+  <button id="botonFeedback" type="button">
+    Feedback
+</button>
+
+<div class="feedback-circle" id="feedbackCircle">
+    <img src="iconos/feedback.png" alt="Feedback">
+</div>
+
+</aside>
+
+        <!-- ===================== -->
+        <!-- TODO LO NUEVO -->
+        <!-- ===================== -->
+
+        <section class="nuevos">
+
+            <header class="titulo-seccion">
+
+                <h2>[ TODO LO NUEVO ]</h2>
+
+            </header>
+
+            <div class="productos">
+
+                                <!-- PRODUCTO 1 -->
+
+ <article
+ 
+    class="card-producto"
+
+    data-id="1"
+
+    data-nombre="CAMISETA NEGRA BOXY - AURA"
+
+    data-precio="90000"
+
+    data-imagen="img/boxy aura.png"
+
+    data-talla="M"
+
+    data-color="Negro"
+
+    data-stock="12"
+>
+
+    <div class="capsula-new">
+
+        NEW
+
+    </div>
+
+    <div class="imagen-producto">
+
+        <img
+            src="img/boxy aura.png"
+            class="img-principal"
+            alt="Aura">
+
+        <img
+            src="img/boxy aura hover.png"
+            class="img-hover"
+            alt="Aura Hover">
+
+    </div>
+
+    <div class="info-producto">
+
+        <h3>
+
+            CAMISETA NEGRA BOXY - 
+            AURA DISTÓPICA
+
+        </h3>
+
+        <p class="precio">
+
+            $90.000
+
+        </p>
+
+        <button
+            class="btn-comprar agregar-carrito">
+
+            COMPRAR
+
+        </button>
+
+    </div>
+
+</article>
+
+
+
+                <!-- PRODUCTO 2 -->
+<article
+    class="card-producto"
+
+    data-id="2"
+
+    data-nombre="HOODIE BLANCO WORLDWIDE"
+
+    data-precio="120000"
+
+    data-imagen="img/hoodie wrld.png"
+
+    data-talla="L"
+
+    data-color="Blanco"
+
+    data-stock="8">
+
+    <div class="capsula-new">
+
+        NEW
+
+    </div>
+
+    <div class="imagen-producto">
+
+        <img
+            src="img/hoodie wrld.png"
+            class="img-principal">
+
+        <img
+            src="img/hoodie wrld hover.png"
+            class="img-hover">
+
+    </div>
+
+    <div class="info-producto">
+
+        <h3>
+
+            HOODIE BLANCO - WORLDWIDE LOS ANGELES
+
+        </h3>
+
+        <p class="precio">
+
+            $120.000
+
+        </p>
+
+        <button
+            class="btn-comprar agregar-carrito">
+
+            COMPRAR
+
+        </button>
+
+    </div>
+
+</article>
+
+
+                <!-- PRODUCTO 3 -->
+
+              <article
+    class="card-producto"
+
+    data-id="3"
+
+    data-nombre="CAMISETA NEGRA CARBÓN"
+
+    data-precio="65000"
+
+    data-imagen="img/negra crb.png"
+
+    data-talla="M"
+
+    data-color="Negro"
+
+    data-stock="20">
+
+    <div class="capsula-new">
+
+        NEW
+
+    </div>
+
+    <div class="imagen-producto">
+
+        <img
+            src="img/negra crb.png"
+            class="img-principal">
+
+        <img
+            src="img/negra crb hover.png"
+            class="img-hover">
+
+    </div>
+
+    <div class="info-producto">
+
+        <h3>
+
+            CAMISETA NEGRA CARBÓN OVERSIZE
+
+        </h3>
+
+        <p class="precio">
+
+            $65.000
+
+        </p>
+
+        <button
+            class="btn-comprar agregar-carrito">
+
+            COMPRAR
+
+        </button>
+
+    </div>
+
+</article>
+                <!-- PRODUCTO 4 -->
+
+         <article
+    class="card-producto"
+
+    data-id="4"
+
+    data-nombre="CAMISETA OFFWHITE HATE AND LOVE"
+
+    data-precio="60000"
+
+    data-imagen="img/hate and love.png"
+
+    data-talla="M"
+
+    data-color="Off White"
+
+    data-stock="15">
+
+    <div class="capsula-new">
+
+        NEW
+
+    </div>
+
+    <div class="imagen-producto">
+
+        <img
+            src="img/hate and love.png"
+            class="img-principal">
+
+        <img
+            src="img/hate and love hover.png"
+            class="img-hover">
+
+    </div>
+
+    <div class="info-producto">
+
+        <h3>
+
+            CAMISETA OFFWHITE - HATE AND LOVE
+
+        </h3>
+
+        <p class="precio">
+
+            $60.000
+
+        </p>
+
+        <button
+            class="btn-comprar agregar-carrito">
+
+            COMPRAR
+
+        </button>
+
+    </div>
+
+</article>
+            </div>
+
+        </section>
+
+
+<!-- ===================== -->
+<!-- VENTANA FLOTANTE DE RECOMENDACIÓN -->
+<!-- ===================== -->
+
+<div class="recomendacion-flotante" id="recomendacionFlotante">
+
+    <div class="recomendacion-header">
+        Hoodies que te pueden interesar...
+    </div>
+
+    <div class="recomendacion-producto">
+
+        <button
+            class="flecha-recomendacion izquierda"
+            id="anteriorProducto"
+            type="button">
+            ‹
+        </button>
+
+        <img
+            id="imagenRecomendacion"
+            src="img/hoodie rojo.jpg"
+            alt="Hoodie Rojo"
+        >
+
+        <button
+            class="flecha-recomendacion derecha"
+            id="siguienteProducto"
+            type="button">
+            ›
+        </button>
+
+    </div>
+
+    <div class="recomendacion-info">
+
+        <div class="recomendacion-texto">
+
+            <h4 id="nombreRecomendacion">
+                HOODIE AKYNA TEXTURE
+            </h4>
+
+            <p id="precioRecomendacion">
+                $130.000
+            </p>
+
+        </div>
+
+        <button
+            class="btn-agregar-flotante"
+            id="agregarRecomendacion"
+            type="button">
+            + Agregar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- LO MÁS DESTACADO -->
+<!-- ===================== -->
+
+<section class="destacado-captura">
+
+    <h2 class="destacado-titulo">[EN EL RADAR]</h2>
+
+    <div class="destacado-grid">
+
+        <!-- Imagen izquierda -->
+        <div class="destacado-izquierda">
+            <img src="img/favorito del publico.jpg" alt="Colección destacada">
+        </div>
+
+        <!-- Panel central gris -->
+        <div class="destacado-panel">
+
+            <h3>La opinión<br>del público</h3>
+
+            <p>[Te invitamos a compartir tu opinión aquí]</p>
+
+            <a href="comentarios.html" class="btn-descubrir-captura">
+    DESCÚBRELO
+</a>
+
+        </div>
+
+        <!-- Imagen superior derecha -->
+        <div class="destacado-superior">
+            <img src="img/patron1.jpg" alt="Colección superior" class= "img-principal subir-img">
+        </div>
+
+
+      <div class="destacado-inferior">
+
+    <video
+        class="video-premium"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto">
+        <source src="video/glitch.mp4" type="video/mp4">
+    </video>
+
+    <div class="premium-overlay">
+        <h2>ARCHIVOS DSTP [?]</h2>
+
+        <a href="archivos dstp.html" class="btn-descubrir-captura">
+            ENTRA COLX
+        </a>
+    </div>
+
+</div>
+
+</div>
+
+</section>
+        
+
+    <!-- ===================== -->
+    <!-- FOOTER -->
+    <!-- ===================== -->
+
+    <footer>
+
+        <section class="footer-contenedor">
+
+            <article class="footer-logo">
+
+                <img src="iconos/distopia footer.png" alt="DISTOPIA">
+
+                <p>
+
+                    Pensada para quienes buscan destacar con
+prendas auténticas, cómodas y de la mejor
+calidad. En DISTOPIA[co], no solo diseñamos ropa
+para la calle, estamos definiendo un nuevo estilo
+de vida. 
+
+                </p>
+
+            </article>
+<article class="footer-links">
+
+    <h3>ATENCIÓN AL CLIENTE</h3>
+
+    <ul>
+        <li>
+            <a href="nosotros.html">
+                Sobre DISTOPIA[co]
+            </a>
+        </li>
+
+
+        <li><a href="#">Política de privacidad de datos</a></li>
+
+        <li><a href="#">Política de envío, garantía y devolución</a></li>
+
+        <li><a href="#">Transparencia de envíos</a></li>
+
+        <li><a href="#">Garantía de calce</a></li>
+
+    </ul>
+
+</article>
+
+<article class="footer-contacto">
+
+    <h3>CONTACTO</h3>
+
+    <div class="contacto-item">
+
+        <img src="iconos/contacto.svg" alt="Teléfono" class="contacto-icono">
+
+        <a
+    href="https://wa.me/573017917766"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    +57 301 791 7766
+</a>
+
+    </div>
+
+    <div class="contacto-item">
+
+        <img src="iconos/DSTP.svg" alt="Correo" class="contacto-icono">
+
+      <a
+    href="https://mail.google.com/mail/?view=cm&fs=1&to=comuncdst@distopianwwh.com"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    comuncdst@distopianwwh.com
+</a>
+
+    </div>
+
+
+    <div class="footer-linea"></div>
+
+    <div class="footer-social">
+
+        <a href="#"><img src="iconos/instagram.svg" alt="Instagram"></a>
+
+        <a href="#"><img src="iconos/facebook.svg" alt="Facebook"></a>
+
+        <a href="#"><img src="iconos/tiktok.svg" alt="TikTok"></a>
+
+    </div>
+
+</article>
+
+        </section>
+
+        <section class="copyright">
+
+            <p>
+
+                © 2026 DISTOPIA. Todos los derechos reservados.
+
+            </p>
+
+        </section>
+
+    </footer>
+    
+    <!-- VENTANA FLOTANTE DE RECOMENDACIÓN -->
+   ```html
+<div class="recomendacion-flotante" id="recomendacionFlotante">
+
+    <div class="recomendacion-header">
+        Hoodies que te pueden interesar...
+    </div>
+
+    <div class="recomendacion-producto">
+
+        <button class="flecha-recomendacion izquierda" id="anteriorProducto">
+            ‹
+        </button>
+
+        <img
+            id="imagenRecomendacion"
+            src="img/hoodie red DST.jpg"
+            alt="Hoodie Rojo"
+        >
+
+        <button class="flecha-recomendacion derecha" id="siguienteProducto">
+            ›
+        </button>
+
+    </div>
+
+    <div class="recomendacion-info">
+
+        <div class="recomendacion-texto">
+            <h4 id="nombreRecomendacion">
+                Hoodie Rojo DST
+            </h4>
+
+            <p id="precioRecomendacion">
+                $130.000
+            </p>
+        </div>
+
+        <button
+            class="btn-agregar-flotante"
+            id="agregarRecomendacion"
+            type="button"
+        >
+            + Agregar
+        </button>
+
+    </div>
+
+</div>
+```
+
+
+    <!-- ========================================= -->
+<!-- CARRITO LATERAL -->
+<!-- ========================================= -->
+
+<div class="carrito-lateral" id="carrito">
+
+    <!-- HEADER -->
+
+    <div class="carrito-header">
+
+        <h2>MI CARRITO</h2>
+
+        <button id="cerrarCarrito">&times;</button>
+
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div class="carrito-contenido">
+
+        <!-- PRODUCTOS -->
+
+        <div class="carrito-productos">
+
+            <div id="listaCarrito"></div>
+
+        </div>
+
+        <!-- OPCIONES -->
+
+        <div class="carrito-opciones">
+
+            <!-- DESCUENTO -->
+
+            <div class="carrito-card">
+
+                <h3>Código de descuento</h3>
+
+                <div class="descuento-box">
+
+                    <input
+                        id="codigoDescuento"
+                        type="text"
+                        placeholder="DISTOPIA10">
+
+                    <button id="aplicarDescuento">
+
+                        Aplicar
+
+                    </button>
+
+                </div>
+
+                <small id="mensajeDescuento"></small>
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="carrito-footer">
+
+        <div class="fila">
+
+            <span>Subtotal</span>
+
+            <span id="subtotal">$0</span>
+
+        </div>
+
+        <div class="fila">
+
+            <span>Descuento</span>
+
+            <span id="descuento">$0</span>
+
+        </div>
+
+                <p class="envio-gratis-carrito">
+ Envío GRATIS a toda Colombia
+</p>
+
+
+
+       
+
+        <div class="fila total">
+
+            <span>Total</span>
+
+            <span id="totalCompra">$0</span>
+
+        </div>
+
+        <button id="finalizarCompra">
+
+    CONTINUAR COMPRA →
+
+</button>
+
+    </div>
+
+</div>
+  
+
+<!-- Fondo oscuro -->
+
+<div class="overlay-carrito" id="overlayCarrito"></div>
+
+</div>
+
+
+<!-- =========================
+     MODAL AGREGAR PRODUCTO
+========================= -->
+
+<div class="modal-producto" id="modalProducto">
+
+    <div class="modal-contenido">
+
+        <button class="cerrar-modal" id="cerrarModal">
+            &times;
+        </button>
+
+        <img id="modalImagen" src="" alt="Producto">
+
+        <h2 id="modalNombre"></h2>
+
+        <h3 id="modalPrecio"></h3>
+
+        <div class="modal-seccion">
+
+            <p>Selecciona una talla</p>
+
+            <div class="tallas">
+
+                <button class="btn-talla activo">S</button>
+                <button class="btn-talla">M</button>
+                <button class="btn-talla">L</button>
+                <button class="btn-talla">XL</button>
+
+            </div>
+
+        </div>
+
+        <div class="modal-seccion">
+
+            <p>Color</p>
+
+            <div class="colores">
+
+                <button class="btn-color negro activo"></button>
+
+                <button class="btn-color blanco"></button>
+
+            </div>
+
+        </div>
+
+        <div class="cantidad-modal">
+
+            <button id="menosCantidad">−</button>
+
+            <span id="cantidadModal">1</span>
+
+            <button id="masCantidad">+</button>
+
+        </div>
+
+        <button id="confirmarAgregar">
+
+            AGREGAR AL CARRITO
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+
+    ✔ Producto agregado al carrito
+
+</div>
+
+<!-- =====================================================
+                    MODAL USUARIO
+===================================================== -->
+
+<div class="modal-usuario" id="modalUsuario">
+
+    <div class="usuario-contenido">
+
+        <button
+            type="button"
+            class="cerrar-usuario"
+            id="cerrarUsuario">
+            &times;
+        </button>
+
+
+        <!-- ==============================
+                REGISTRO
+        =============================== -->
+
+        <div id="registroUsuario">
+
+            <h2>¡BIENVENIDO!</h2>
+
+            <p class="usuario-subtitulo">
+                Crea tu cuenta en DISTOPIA
+            </p>
+
+
+            <form id="formRegistro">
+
+                <div class="campo-usuario">
+
+                    <label for="registroNombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registroNombre"
+                        placeholder="Tu nombre"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registroCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registroPassword"
+                        placeholder="Crea una contraseña"
+                        required
+                    >
+
+                </div>
+
+
+                <p
+                    id="mensajeRegistro"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+                    CREAR CUENTA
+                </button>
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿Ya tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarLogin">
+                    Iniciar sesión
+                </button>
+
+            </p>
+
+        </div>
+
+
+        <!-- ==============================
+                LOGIN
+        =============================== -->
+
+        <div id="loginUsuario" style="display:none;">
+
+            <h2>INICIAR SESIÓN</h2>
+
+            <p class="usuario-subtitulo">
+                Ingresa a tu cuenta DISTOPIA
+            </p>
+
+
+            <form id="formLogin">
+
+                <div class="campo-usuario">
+
+                    <label for="loginCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Tu contraseña"
+                        required
+                    >
+
+                </div>
+
+
+                <p
+                    id="mensajeLogin"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+                    INICIAR SESIÓN
+                </button>
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿No tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarRegistro">
+                    Crear cuenta
+                </button>
+
+            </p>
+
+        </div>
+
+
+        <!-- ==============================
+                CUENTA ACTIVA
+        =============================== -->
+
+        <div
+            id="cuentaUsuario"
+            style="display:none;">
+
+            <h2>MI CUENTA</h2>
+
+            <div class="usuario-perfil">
+
+                <div class="usuario-avatar">
+                    <img
+                        src="iconos/usuario.svg"
+                        alt="Usuario">
+                </div>
+
+                <h3 id="nombreUsuario">
+                    Usuario
+                </h3>
+
+                <p id="correoUsuario">
+                    correo@ejemplo.com
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="cerrarSesion"
+                class="btn-cerrar-sesion">
+
+                CERRAR SESIÓN
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <script src="scripts.js"></script>
+
+    <script>
+    document.getElementById("botonFeedback").addEventListener("click", function () {
+        window.location.href = "feedback.html";
+    });
+
+    document.getElementById("feedbackCircle").addEventListener("click", function () {
+        window.location.href = "feedback.html";
+    });
+</script>
+
+<!-- CHATBOT DISTOPIA[co] -->
+
+<div class="distopia-chat">
+
+    <button class="chat-toggle" id="chatToggle" aria-label="Abrir chat">
+        <img src="iconos/iconomensaje.png" alt="Abrir chat" class="chat-icon">
+    </button>
+
+    <div class="chat-window" id="chatWindow">
+
+        <div class="chat-header">
+
+            <div class="bot-profile">
+
+                <div class="bot-avatar">
+    <img src="iconos/isotdstp.png" alt="DISTOPIA">
+</div>
+
+                <div>
+                    <h3>DISTOPIA[co]</h3>
+
+                    <span>
+                        <span class="status-dot"></span>
+                        Disponible
+                    </span>
+                </div>
+
+            </div>
+
+            <button class="chat-close" id="chatClose">
+                ×
+            </button>
+
+        </div>
+
+        <div
+            class="chat-messages"
+            id="chatMessages">
+        </div>
+
+        <div
+            class="quick-options"
+            id="quickOptions">
+
+            <button data-message="Quiero recomendaciones">
+                👕 Recomiéndame algo
+            </button>
+
+            <button data-message="Quiero armar un outfit">
+                🔥 Armar outfit
+            </button>
+
+            <button data-message="Necesito ayuda con mi talla">
+                📏 Tallas
+            </button>
+
+            <button data-message="Quiero saber sobre envíos">
+                📦 Envíos
+            </button>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Escribe lo que necesitas..."
+                autocomplete="off"
+            >
+
+            <button
+                id="sendMessage"
+                aria-label="Enviar mensaje">
+                ➤
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="chatbot.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const botonArchivos = document.querySelector(
+        '.premium-overlay a[href="archivos dstp.html"]'
+    );
+
+    if(botonArchivos){
+
+        botonArchivos.addEventListener("click", function(e){
+
+            e.preventDefault();
+
+            document.body.classList.add("saliendo");
+
+            setTimeout(function(){
+                window.location.href = botonArchivos.href;
+            }, 500);
+
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>
+

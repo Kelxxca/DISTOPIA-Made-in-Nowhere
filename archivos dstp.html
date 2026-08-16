@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ARCHV - DSTP</title>
+
+     <link rel="icon" type="image/png" href="iconos/isotdstp.png">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050505;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        button {
+            font-family: inherit;
+        }
+        
+
+
+        /* ==========================
+           PANTALLA PRINCIPAL
+           ========================== */
+
+        .archivo {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            padding: 55px 7%;
+        }
+
+
+        /* ==========================
+           ENCABEZADO
+           ========================== */
+
+        .encabezado {
+            position: relative;
+            z-index: 5;
+        }
+
+        .codigo {
+            color: #b00000;
+            font-size: 11px;
+            letter-spacing: 5px;
+        }
+
+        .encabezado h1 {
+            font-size: clamp(45px, 8vw, 110px);
+            line-height: .85;
+            letter-spacing: -5px;
+            margin-top: 15px;
+        }
+
+        .encabezado p {
+            margin-top: 20px;
+            color: #777;
+            font-size: 12px;
+            letter-spacing: 3px;
+            line-height: 1.7;
+        }
+
+
+        /* ==========================
+           CONTENEDOR CENTRAL
+           ========================== */
+
+        .experiencia {
+            min-height: 560px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 80px;
+
+            position: relative;
+        }
+
+
+        /* ==========================
+           INFORMACIÓN
+           ========================== */
+
+        .datos {
+            width: 190px;
+            z-index: 5;
+        }
+
+        .dato {
+            margin-bottom: 40px;
+        }
+
+        .dato span {
+            display: block;
+            color: #666;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .dato strong {
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .dato p {
+            color: #777;
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+
+        /* ==========================
+           BARRA
+           ========================== */
+
+        .barra {
+            width: 150px;
+            height: 2px;
+            background: #292929;
+            margin-top: 12px;
+            margin-bottom: 8px;
+        }
+
+        .barra-progreso {
+            height: 100%;
+            background: #b00000;
+            transition: width .7s ease;
+        }
+
+
+        /* ==========================
+           OBJETO CENTRAL
+           ========================== */
+
+        .objeto {
+            width: 430px;
+            height: 500px;
+
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            cursor: default;
+        }
+
+
+        /* ==========================
+           CÍRCULO
+           ========================== */
+
+        .circulo {
+            position: absolute;
+
+            width: 390px;
+            height: 390px;
+
+            border: 1px solid #292929;
+
+            border-radius: 50%;
+
+            animation: rotar 20s linear infinite;
+        }
+
+        .circulo::before {
+            content: "";
+
+            position: absolute;
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #b00000;
+
+            top: -5px;
+            left: 50%;
+        }
+
+
+        /* ==========================
+           IMAGEN
+           ========================== */
+
+        .objeto img {
+            position: absolute;
+
+            z-index: 3;
+
+            max-width: 90%;
+            max-height: 90%;
+
+            object-fit: contain;
+
+            transition:
+                transform .5s ease,
+                filter .5s ease;
+        }
+
+        .objeto .imagen-producto {
+            display: none;
+        }
+
+        .objeto .imagen-producto.activa {
+            display: block;
+        }
+
+        .objeto:hover img {
+            transform: scale(1.08) rotate(-2deg);
+
+            filter: contrast(1.1);
+        }
+
+
+        /* ==========================
+           NÚMERO
+           ========================== */
+
+        .numero {
+            position: absolute;
+
+            z-index: 1;
+
+            font-size: 180px;
+
+            font-weight: 900;
+
+            color: rgba(255,255,255,.025);
+
+            user-select: none;
+
+            transition: .3s ease;
+        }
+
+
+        /* ==========================
+           NOMBRE DEL ARCHIVO
+           ========================== */
+
+        .nombre-archivo {
+            position: absolute;
+
+            bottom: 25px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            z-index: 5;
+
+            white-space: nowrap;
+
+            color: #555;
+
+            font-size: 9px;
+
+            letter-spacing: 4px;
+        }
+
+
+        /* ==========================
+           NAVEGACIÓN DE ARCHIVOS
+           ========================== */
+
+           
+.navegacion {
+    position: absolute;
+
+    bottom: -35px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    z-index: 10;
+}
+
+
+        .boton-archivo {
+
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid #333;
+
+            background: transparent;
+
+            color: white;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            transition:
+                background .25s ease,
+                border-color .25s ease,
+                transform .25s ease;
+        }
+
+        .boton-archivo:hover {
+
+            background: #b00000;
+
+            border-color: #b00000;
+
+            transform: scale(1.08);
+        }
+
+        .contador {
+
+            min-width: 80px;
+
+            text-align: center;
+
+            color: #777;
+
+            font-size: 9px;
+
+            letter-spacing: 3px;
+        }
+
+
+        /* ==========================
+           PIE
+           ========================== */
+
+        .pie {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+            color: #555;
+
+            font-size: 9px;
+
+            letter-spacing: 3px;
+        }
+
+        .linea {
+
+            height: 1px;
+
+            background: #222;
+
+            flex: 1;
+        }
+
+
+        /* ==========================
+           TEXTO LATERAL
+           ========================== */
+
+        .lateral {
+
+            position: absolute;
+
+            right: 2%;
+
+            top: 50%;
+
+            transform: rotate(90deg);
+
+            color: #333;
+
+            font-size: 9px;
+
+            letter-spacing: 5px;
+        }
+
+
+        /* ==========================
+           ESTADO
+           ========================== */
+
+        .secreto {
+
+            position: absolute;
+
+            bottom: 45px;
+
+            right: 7%;
+
+            font-size: 9px;
+
+            letter-spacing: 3px;
+
+            color: #333;
+
+            transition: .4s;
+
+        }
+
+        .secreto:hover {
+
+            color: #b00000;
+
+        }
+
+
+        /* ==========================
+           GLITCH
+           ========================== */
+
+        .glitch {
+
+            animation: glitch .4s linear;
+
+        }
+
+        @keyframes glitch {
+
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-5px, 2px);
+            }
+
+            40% {
+                transform: translate(5px, -2px);
+            }
+
+            60% {
+                transform: translate(-3px, 1px);
+            }
+
+            80% {
+                transform: translate(3px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+
+        }
+
+
+        /* ==========================
+           ARCHIVO 006
+           ========================== */
+
+        .archivo-corrupto {
+
+            animation:
+                interferencia .15s infinite;
+
+        }
+
+        @keyframes interferencia {
+
+            0% {
+                filter: none;
+            }
+
+            50% {
+                filter:
+                    contrast(1.3)
+                    brightness(.8);
+            }
+
+            100% {
+                filter: none;
+            }
+
+        }
+
+
+        /* ==========================
+           RESPONSIVE
+           ========================== */
+
+        @media (max-width: 900px) {
+
+            .archivo {
+                padding: 40px 25px;
+            }
+
+            .experiencia {
+
+                flex-direction: column;
+
+                gap: 20px;
+
+                padding-top: 30px;
+
+            }
+
+            .objeto {
+
+                width: 320px;
+
+                height: 350px;
+
+                order: -1;
+
+            }
+
+            .circulo {
+
+                width: 280px;
+
+                height: 280px;
+
+            }
+
+            .datos {
+
+                display: flex;
+
+                gap: 25px;
+
+                width: 100%;
+
+                justify-content: center;
+
+                text-align: center;
+
+            }
+
+            .dato {
+
+                margin-bottom: 15px;
+
+            }
+
+            .lateral {
+
+                display: none;
+
+            }
+
+            .secreto {
+
+                display: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<section class="archivo">
+
+
+    <!-- ==========================
+         ENCABEZADO
+         ========================== -->
+
+    <header class="encabezado">
+
+        <span class="codigo">
+            DISTOPIA[co] // ARCHIVE
+        </span>
+
+        <h1>
+            OBJETOS<br>
+            ENCONTRADOS
+        </h1>
+
+        <p id="frase">
+            NO TODO LO QUE VISTES<br>
+            FUE HECHO PARA ENCAJAR.
+        </p>
+
+    </header>
+
+
+    <!-- ==========================
+         EXPERIENCIA
+         ========================== -->
+
+    <main class="experiencia">
+
+
+        <!-- INFORMACIÓN IZQUIERDA -->
+
+        <div class="datos">
+
+            <div class="dato">
+
+                <span>
+                    IDENTIDAD
+                </span>
+
+                <strong id="identidad">
+                    DST-001
+                </strong>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    ESTADO
+                </span>
+
+                <strong id="estado">
+                    AGOTADO
+                </strong>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    NIVEL DE RAREZA
+                </span>
+
+                <div class="barra">
+
+                    <div
+                        class="barra-progreso"
+                        id="rareza">
+                    </div>
+
+                </div>
+
+                <strong id="numeroRareza">
+                    97%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- OBJETO CENTRAL -->
+
+        <div
+            class="objeto"
+            id="objeto">
+
+            <div
+                class="numero"
+                id="numero">
+                001
+            </div>
+
+            <div class="circulo"></div>
+
+
+            <!-- IMÁGENES DE LOS 6 ARCHIVOS -->
+
+            <img
+                class="imagen-producto activa"
+                src="img/camiseta archivo.png"
+                alt="Objeto DST-001"
+            >
+
+            <img
+                class="imagen-producto"
+                src="img/hoodie archivo.png"
+                alt="Objeto DST-002"
+            >
+
+            <img
+                class="imagen-producto"
+                src="img/intervenida.png"
+                alt="Objeto DST-003"
+            >
+
+            <img
+                class="imagen-producto"
+                src="img/jean restringido.png"
+                alt="Objeto DST-004"
+            >
+
+            <img
+                class="imagen-producto"
+                src="img/desconocido.png"
+                alt="Objeto DST-005"
+            >
+
+            <img
+                class="imagen-producto"
+                src="img/error.png"
+                alt="Objeto DST-006"
+            >
+
+
+            <div
+                class="nombre-archivo"
+                id="nombreArchivo">
+
+                OBJETO ENCONTRADO
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <div class="navegacion">
+
+                <button
+                    class="boton-archivo"
+                    id="anterior">
+
+                    ←
+
+                </button>
+
+
+                <span
+                    class="contador"
+                    id="contador">
+
+                    001 / 006
+
+                </span>
+
+
+                <button
+                    class="boton-archivo"
+                    id="siguiente">
+
+                    →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMACIÓN DERECHA -->
+
+        <div class="datos">
+
+            <div class="dato">
+
+                <span>
+                    MATERIAL
+                </span>
+
+                <strong id="material">
+                    ALGODÓN
+                </strong>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    ORIGEN
+                </span>
+
+                <strong id="origen">
+                    DISTOPIA LAB
+                </strong>
+
+            </div>
+
+
+            <div class="dato">
+
+                <span>
+                    DESCRIPCIÓN
+                </span>
+
+                <p id="descripcion">
+
+                    Una pieza encontrada
+                    fuera de todo sistema
+                    conocido.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ==========================
+         PIE
+         ========================== -->
+
+    <footer class="pie">
+
+        <span>
+            ARCHIVE 001 / 006
+        </span>
+
+        <div class="linea"></div>
+
+        <span>
+            MOVE TO EXPLORE
+        </span>
+
+    </footer>
+
+
+    <!-- ==========================
+         TEXTO SECRETO
+         ========================== -->
+
+    <div class="secreto">
+
+        SYSTEM STATUS // ONLINE
+
+    </div>
+
+
+    <!-- TEXTO LATERAL -->
+
+    <div class="lateral">
+
+        UNAUTHORIZED OBJECT // DISTOPIA LAB
+
+    </div>
+
+
+</section>
+
+
+
+<script>
+
+
+/* =====================================================
+   LOS 6 ARCHIVOS
+   ===================================================== */
+
+const archivos = [
+
+    {
+        imagen: "img/camiseta archivo.png",
+        nombre: "OBJETO ENCONTRADO",
+        identidad: "DST-001",
+        estado: "AGOTADO",
+        rareza: 97,
+        material: "ALGODÓN",
+        origen: "DISTOPIA LAB",
+        descripcion:
+            "Una pieza encontrada fuera de todo sistema conocido."
+    },
+
+    {
+        imagen: "imagenes/prenda2.png",
+        nombre: "PIEZA NO CLASIFICADA",
+        identidad: "DST-002",
+        estado: "NO DISPONIBLE",
+        rareza: 89,
+        material: "ALGODÓN",
+        origen: "DISTOPIA LAB",
+        descripcion:
+            "Una pieza que no responde a ninguna clasificación convencional."
+    },
+
+    {
+        imagen: "imagenes/prenda3.png",
+        nombre: "ELEMENTO INTERVENIDO",
+        identidad: "DST-003",
+        estado: "INTERVENIDO",
+        rareza: 94,
+        material: "ALGODÓN",
+        origen: "DISTOPIA LAB",
+        descripcion:
+            "Intervenida para existir fuera de los límites establecidos."
+    },
+
+    {
+        imagen: "imagenes/prenda4.png",
+        nombre: "UNIDAD RESTRINGIDA",
+        identidad: "DST-004",
+        estado: "RESTRINGIDA",
+        rareza: 99,
+        material: "DENIM",
+        origen: "ARCHIVO NEGRO",
+        descripcion:
+            "El acceso a esta pieza permanece limitado."
+    },
+
+    {
+        imagen: "imagenes/prenda5.png",
+        nombre: "ORIGEN DESCONOCIDO",
+        identidad: "DST-005",
+        estado: "DESCONOCIDO",
+        rareza: 100,
+        material: "MATERIAL MIXTO",
+        origen: "UNKNOWN",
+        descripcion:
+            "No existe información suficiente sobre su procedencia."
+    },
+
+    {
+        imagen: "imagenes/prenda6.png",
+        nombre: "ARCHIVO CORRUPTO",
+        identidad: "DST-006",
+        estado: "ERROR",
+        rareza: 100,
+        material: "████████",
+        origen: "████████",
+        descripcion:
+            "La información de este archivo presenta inconsistencias."
+    }
+
+];
+
+
+
+/* =====================================================
+   ELEMENTOS
+   ===================================================== */
+
+const imagenesProducto =
+    document.querySelectorAll(".imagen-producto");
+
+const nombreArchivo =
+    document.getElementById("nombreArchivo");
+
+const identidad =
+    document.getElementById("identidad");
+
+const estado =
+    document.getElementById("estado");
+
+const rareza =
+    document.getElementById("rareza");
+
+const numeroRareza =
+    document.getElementById("numeroRareza");
+
+const material =
+    document.getElementById("material");
+
+const origen =
+    document.getElementById("origen");
+
+const descripcion =
+    document.getElementById("descripcion");
+
+const contador =
+    document.getElementById("contador");
+
+const numero =
+    document.getElementById("numero");
+
+const objeto =
+    document.getElementById("objeto");
+
+
+
+/* =====================================================
+   ARCHIVO ACTUAL
+   ===================================================== */
+
+let actual = 0;
+
+
+
+/* =====================================================
+   MOSTRAR ARCHIVO
+   ===================================================== */
+
+function mostrarArchivo(indice) {
+
+    const archivo = archivos[indice];
+
+
+    /* Animación */
+
+    objeto.classList.remove("glitch");
+
+    void objeto.offsetWidth;
+
+    objeto.classList.add("glitch");
+
+
+    /* Imagen */
+
+    imagenesProducto.forEach((imagen, posicion) => {
+        imagen.classList.toggle("activa", posicion === indice);
+        imagen.style.transform = "translate(0,0) scale(1)";
+    });
+
+
+    /* Información */
+
+    nombreArchivo.textContent =
+        archivo.nombre;
+
+    identidad.textContent =
+        archivo.identidad;
+
+    estado.textContent =
+        archivo.estado;
+
+    material.textContent =
+        archivo.material;
+
+    origen.textContent =
+        archivo.origen;
+
+    descripcion.textContent =
+        archivo.descripcion;
+
+
+    /* Rareza */
+
+    rareza.style.width =
+        archivo.rareza + "%";
+
+    numeroRareza.textContent =
+        archivo.rareza + "%";
+
+
+    /* Número */
+
+    numero.textContent =
+        String(indice + 1).padStart(3, "0");
+
+
+    /* Contador */
+
+    contador.textContent =
+        String(indice + 1).padStart(3, "0")
+        + " / 006";
+
+
+    /* Archivo especial */
+
+    if (indice === 5) {
+
+        objeto.classList.add("archivo-corrupto");
+
+    } else {
+
+        objeto.classList.remove("archivo-corrupto");
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SIGUIENTE
+   ===================================================== */
+
+document
+    .getElementById("siguiente")
+    .addEventListener("click", () => {
+
+        actual++;
+
+        if (actual >= archivos.length) {
+
+            actual = 0;
+
+        }
+
+        mostrarArchivo(actual);
+
+    });
+
+
+
+/* =====================================================
+   ANTERIOR
+   ===================================================== */
+
+document
+    .getElementById("anterior")
+    .addEventListener("click", () => {
+
+        actual--;
+
+        if (actual < 0) {
+
+            actual = archivos.length - 1;
+
+        }
+
+        mostrarArchivo(actual);
+
+    });
+
+
+
+/* =====================================================
+   TECLADO
+   ===================================================== */
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "ArrowRight") {
+
+        actual++;
+
+        if (actual >= archivos.length) {
+
+            actual = 0;
+
+        }
+
+        mostrarArchivo(actual);
+
+    }
+
+
+    if (e.key === "ArrowLeft") {
+
+        actual--;
+
+        if (actual < 0) {
+
+            actual = archivos.length - 1;
+
+        }
+
+        mostrarArchivo(actual);
+
+    }
+
+});
+
+
+
+/* =====================================================
+   EFECTO DEL CURSOR
+   ===================================================== */
+
+objeto.addEventListener("mousemove", (e) => {
+
+    const rect =
+        objeto.getBoundingClientRect();
+
+    const x =
+        e.clientX - rect.left;
+
+    const y =
+        e.clientY - rect.top;
+
+    const centroX =
+        rect.width / 2;
+
+    const centroY =
+        rect.height / 2;
+
+    const movimientoX =
+        (x - centroX) / 25;
+
+    const movimientoY =
+        (y - centroY) / 25;
+
+
+    const imagenActiva =
+        document.querySelector(".imagen-producto.activa");
+
+    if (imagenActiva) {
+        imagenActiva.style.transform =
+            "translate(" +
+            movimientoX +
+            "px, " +
+            movimientoY +
+            "px) scale(1.04)";
+    }
+
+});
+
+
+/* =====================================================
+   RESTABLECER CURSOR
+   ===================================================== */
+
+objeto.addEventListener("mouseleave", () => {
+
+    const imagenActiva =
+        document.querySelector(".imagen-producto.activa");
+
+    if (imagenActiva) {
+        imagenActiva.style.transform =
+            "translate(0,0) scale(1)";
+    }
+
+});
+
+
+
+/* =====================================================
+   INICIAR
+   ===================================================== */
+
+mostrarArchivo(0);
+
+
+</script>
+
+
+</body>
+
+</html>

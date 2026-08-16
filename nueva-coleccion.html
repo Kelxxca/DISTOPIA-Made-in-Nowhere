@@ -1,0 +1,3229 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nueva Colección | DISTOPIA</title>
+
+ <link rel="icon" type="image/png" href="iconos/isotdstp.png">
+    <link rel="stylesheet" href="styles.css">
+
+<style>
+/* ===== AJUSTES NUEVA COLECCIÓN ===== */
+.imagen-producto{
+    position:relative !important;
+    overflow:hidden !important;
+}
+
+.imagen-producto .imagen-principal,
+.imagen-producto .imagen-hover{
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+    object-fit:cover !important;
+    display:block !important;
+    margin:0 !important;
+    transition:opacity .35s ease !important;
+}
+
+.imagen-producto .imagen-principal{opacity:1 !important;}
+.imagen-producto .imagen-hover{opacity:0 !important;}
+.card-producto:hover .imagen-principal{opacity:0 !important;}
+.card-producto:hover .imagen-hover{opacity:1 !important;}
+
+.imagen-producto .boton-comprar{
+    position:absolute !important;
+    left:50% !important;
+    bottom:22px !important;
+    transform:translateX(-50%) !important;
+    z-index:10 !important;
+    width:auto !important;
+    min-width:150px !important;
+    margin:0 !important;
+    padding:11px 24px !important;
+    border:0 !important;
+    border-radius:20px !important;
+    background:#fff !important;
+    color:#000 !important;
+    opacity:0 !important;
+    visibility:hidden !important;
+    cursor:pointer !important;
+    transition:opacity .25s ease, background .2s ease, color .2s ease !important;
+}
+
+.card-producto:hover .boton-comprar{
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:translateX(-50%) !important;
+}
+
+.imagen-producto .boton-comprar:hover{
+    background:#000 !important;
+    color:#fff !important;
+    transform:translateX(-50%) !important;
+}
+
+/* Evita que el botón herede movimientos del botón antiguo */
+.imagen-producto .btn-comprar{
+    transform:translateX(-50%) !important;
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="audioAmbiente" loop>
+    <source src="audio/ambiente trap.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- =========================
+         BARRA DE NAVEGACIÓN
+    ========================== -->
+
+    <header class="header">
+
+    <!-- LOGO ARRIBA -->
+
+    <div class="logo">
+        <a href="index.html">
+            <img src="img/LOGO DST.png" alt="DISTOPIA">
+        </a>
+    </div>
+
+
+    <!-- FILA INFERIOR -->
+
+    <div class="fila-navegacion">
+
+        <!-- CATEGORÍAS -->
+
+        <nav class="menu-centro">
+
+            <ul class="menu">
+
+                <li>
+                    <a href="nueva-coleccion.html" class="activo">
+                        NUEVA COLECCIÓN
+                    </a>
+                </li>
+
+                <li>
+                    <a href="mujeres.html">
+                        MUJERES
+                    </a>
+                </li>
+
+                <li>
+                    <a href="hombres.html">
+                        HOMBRES
+                    </a>
+                </li>
+
+                <li>
+                    <a href="accesorios.html">
+                        ACCESORIOS
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+
+        <!-- ICONOS -->
+
+        <div class="iconos">
+
+            <button id="abrirBuscador" type="button">
+                <img src="iconos/buscar.svg" alt="Buscar">
+            </button>
+
+           <button id="usuarioBtn" type="button">
+                <img src="iconos/usuario.svg" alt="Usuario">
+            </button>
+
+            <button id="abrirCarrito" type="button">
+                <img src="iconos/carrito.svg" alt="Carrito">
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+    <!-- =========================
+         BUSCADOR
+    ========================== -->
+
+    <div id="buscadorPanel" class="buscador-panel">
+
+        <button id="cerrarBusqueda" type="button">
+            ×
+        </button>
+
+        <input
+            type="text"
+            id="buscador"
+            placeholder="Buscar productos..."
+            autocomplete="off"
+        >
+
+        <div
+            id="resultadosBusqueda"
+            class="resultados-busqueda">
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         CONTENIDO
+    ========================== -->
+
+    <main class="pagina-coleccion">
+
+
+        <section class="encabezado-coleccion">
+
+            <p class="etiqueta-coleccion">
+                DISTOPIA / 2026
+            </p>
+
+            <h1>NUEVA COLECCIÓN</h1>
+
+            <p>
+                Una nueva selección de prendas pensadas
+                para representar la identidad de DISTOPIA.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             CATÁLOGO
+        ========================== -->
+
+        <section class="productos-coleccion">
+
+            <div class="grid-productos">
+
+
+                <!-- PRODUCTOS -->
+
+                <article class="card-producto"
+                    data-id="1"
+                    data-nombre="HOODIE MOLETOM"
+                    data-precio="125000"
+                    data-imagen="img/hoodie Moletom.png"
+                    data-talla="M"
+                    data-color="Azul"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/hoodie Moletom.png"
+                            alt="Hoodie Moletom">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/hoodie Moletom hover.jpg"
+                            alt="Hoodie Moletom">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>HOODIE MOLETOM</h3>
+                        <p class="precio">$125,000</p>
+                    </div>
+
+                </article>
+
+                <article class="card-producto"
+                    data-id="2"
+                    data-nombre="TOP FNOSVERSE NEGRO"
+                    data-precio="80000"
+                    data-imagen="img/top fnosverse.png"
+                    data-talla="M"
+                    data-color="Negro"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/top fnosverse.png"
+                            alt="TOP FNOSVERSE NEGRO">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/top fnosverse hover.webp"
+                            alt="TOP FNOSVERSE NEGRO">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>TOP FNOSVERSE NEGRO</h3>
+                        <p class="precio">$80,000</p>
+                    </div>
+
+                </article>
+
+                <article class="card-producto"
+                    data-id="3"
+                    data-nombre="JEAN SHADOW GRUNGE"
+                    data-precio="160000"
+                    data-imagen="img/jean shadow.jpg"
+                    data-talla="M"
+                    data-color="Negro"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/jean shadow.jpg"
+                            alt="Jean Shadow Grunge">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/jean shadow grunge hover.jpg"
+                            alt="Jean Shadow Grunge">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>JEAN SHADOW GRUNGE</h3>
+                        <p class="precio">$160,000</p>
+                    </div>
+
+                </article>
+
+                <article class="card-producto"
+                    data-id="4"
+                    data-nombre="SHORT SKATER STAR"
+                    data-precio="100000"
+                    data-imagen="img/short star.png"
+                    data-talla="M"
+                    data-color="Negro"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/short star.png"
+                            alt="SHORT SKATER STAR">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/short star hover.png"
+                            alt="SHORT SKATER STAR">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>SHORT SKATER STAR</h3>
+                        <p class="precio">$100,000</p>
+                    </div>
+
+                </article>
+
+                <article class="card-producto"
+                    data-id="5"
+                    data-nombre="OVERSIZE ANOTHER"
+                    data-precio="80000"
+                    data-imagen="img/overzise ANOTHER.png"
+                    data-talla="M"
+                    data-color="Negro"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/overzise ANOTHER.png"
+                            alt="OVERSIZE ANOTHER">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/overzised ANOTHER.png"
+                            alt="OVERSIZE ANOTHER">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>OVERSIZE ANOTHER</h3>
+                        <p class="precio">$80,000</p>
+                    </div>
+
+                </article>
+
+                <article class="card-producto"
+                    data-id="6"
+                    data-nombre="HOODIE AKYNA TEXTURE"
+                    data-precio="130000"
+                    data-imagen="img/HOODIE AKYNA.png"
+                    data-talla="M"
+                    data-color="Negro"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/HOODIE AKYNA.png"
+                            alt="Hoodie Akyna">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/AKYNA HOODIE HOVER.jpg"
+                            alt="Hoodie Akyna">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>HOODIE AKYNA TEXTURE</h3>
+                        <p class="precio">$130,000</p>
+                    </div>
+
+                </article>
+
+                <article class="card-producto"
+                    data-id="7"
+                    data-nombre="HOODIE NOWHERE"
+                    data-precio="120000"
+                    data-imagen="img/HOODIE NOWHERE.jpg"
+                    data-talla="M"
+                    data-color="Negro"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/HOODIE NOWHERE.jpg"
+                            alt="Hoodie Nowhere">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/HOODIE NOWHERE HOVER.jpg"
+                            alt="Hoodie Nowhere">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>HOODIE NOWHERE</h3>
+                        <p class="precio">$120,000</p>
+                    </div>
+
+                </article>
+
+                <article class="card-producto"
+                    data-id="8"
+                    data-nombre="CAMISETA DANGER"
+                    data-precio="80000"
+                    data-imagen="img/CAMISETA DANGERR.jpg"
+                    data-talla="M"
+                    data-color="Negro"
+                    data-stock="10">
+
+                    <div class="imagen-producto">
+
+                        <img
+                            class="imagen-principal"
+                            src="img/CAMISETA DANGERR.jpg"
+                            alt="CAMISETA DANGER">
+
+                        <img
+                            class="imagen-hover"
+                            src="img/CAMISETA DANGER.jpg"
+                            alt="CAMISETA DANGER">
+
+                        <button
+                            class="boton-comprar btn-comprar agregar-carrito"
+                            type="button">
+                            COMPRAR
+                        </button>
+
+                    </div>
+
+                    <div class="info-producto">
+                        <h3>CAMISETA DANGER</h3>
+                        <p class="precio">$80,000</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- CARRITO LATERAL -->
+<!-- ========================================= -->
+
+<div class="carrito-lateral" id="carrito">
+
+    <!-- HEADER -->
+
+    <div class="carrito-header">
+
+        <h2>MI CARRITO</h2>
+
+        <button id="cerrarCarrito">&times;</button>
+
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div class="carrito-contenido">
+
+        <!-- PRODUCTOS -->
+
+        <div class="carrito-productos">
+
+            <div id="listaCarrito"></div>
+
+        </div>
+
+        <!-- OPCIONES -->
+
+        <div class="carrito-opciones">
+
+            <!-- DESCUENTO -->
+
+            <div class="carrito-card">
+
+                <h3>Código de descuento</h3>
+
+                <div class="descuento-box">
+
+                    <input
+                        id="codigoDescuento"
+                        type="text"
+                        placeholder="DISTOPIA10">
+
+                    <button id="aplicarDescuento">
+
+                        Aplicar
+
+                    </button>
+
+                </div>
+
+                <small id="mensajeDescuento"></small>
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="carrito-footer">
+
+        <div class="fila">
+
+            <span>Subtotal</span>
+
+            <span id="subtotal">$0</span>
+
+        </div>
+
+        <div class="fila">
+
+            <span>Descuento</span>
+
+            <span id="descuento">$0</span>
+
+        </div>
+
+                <p class="envio-gratis-carrito">
+ Envío GRATIS a toda Colombia
+</p>
+
+
+
+       
+
+        <div class="fila total">
+
+            <span>Total</span>
+
+            <span id="totalCompra">$0</span>
+
+        </div>
+
+        <button id="finalizarCompra">
+
+    CONTINUAR COMPRA →
+
+</button>
+
+    </div>
+
+</div>
+  
+
+<!-- Fondo oscuro -->
+
+<div class="overlay-carrito" id="overlayCarrito"></div>
+
+</div>
+
+
+<!-- =========================
+     MODAL AGREGAR PRODUCTO
+========================= -->
+
+<div class="modal-producto" id="modalProducto">
+
+    <div class="modal-contenido">
+
+        <button class="cerrar-modal" id="cerrarModal">
+            &times;
+        </button>
+
+        <img id="modalImagen" src="" alt="Producto">
+
+        <h2 id="modalNombre"></h2>
+
+        <h3 id="modalPrecio"></h3>
+
+        <div class="modal-seccion">
+
+            <p>Selecciona una talla</p>
+
+            <div class="tallas">
+
+                <button class="btn-talla activo">S</button>
+                <button class="btn-talla">M</button>
+                <button class="btn-talla">L</button>
+                <button class="btn-talla">XL</button>
+
+            </div>
+
+        </div>
+
+        <div class="modal-seccion">
+
+            <p>Color</p>
+
+            <div class="colores">
+
+                <button class="btn-color negro activo"></button>
+
+                <button class="btn-color blanco"></button>
+
+            </div>
+
+        </div>
+
+        <div class="cantidad-modal">
+
+            <button id="menosCantidad">−</button>
+
+            <span id="cantidadModal">1</span>
+
+            <button id="masCantidad">+</button>
+
+        </div>
+
+        <button id="confirmarAgregar">
+
+            AGREGAR AL CARRITO
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+
+    ✔ Producto agregado al carrito
+
+</div>
+
+<!-- =====================================================
+                    MODAL USUARIO
+===================================================== -->
+
+<div class="modal-usuario" id="modalUsuario">
+
+    <div class="usuario-contenido">
+
+        <button
+            type="button"
+            class="cerrar-usuario"
+            id="cerrarUsuario">
+            &times;
+        </button>
+
+
+        <!-- ==============================
+                REGISTRO
+        =============================== -->
+
+        <div id="registroUsuario">
+
+            <h2>¡BIENVENIDO!</h2>
+
+            <p class="usuario-subtitulo">
+                Crea tu cuenta en DISTOPIA
+            </p>
+
+
+            <form id="formRegistro">
+
+                <div class="campo-usuario">
+
+                    <label for="registroNombre">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registroNombre"
+                        placeholder="Tu nombre"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registroCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="registroPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registroPassword"
+                        placeholder="Crea una contraseña"
+                        required
+                    >
+
+                </div>
+
+
+                <p
+                    id="mensajeRegistro"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+                    CREAR CUENTA
+                </button>
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿Ya tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarLogin">
+                    Iniciar sesión
+                </button>
+
+            </p>
+
+        </div>
+
+
+        <!-- ==============================
+                LOGIN
+        =============================== -->
+
+        <div id="loginUsuario" style="display:none;">
+
+            <h2>INICIAR SESIÓN</h2>
+
+            <p class="usuario-subtitulo">
+                Ingresa a tu cuenta DISTOPIA
+            </p>
+
+
+            <form id="formLogin">
+
+                <div class="campo-usuario">
+
+                    <label for="loginCorreo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginCorreo"
+                        placeholder="correo@ejemplo.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo-usuario">
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Tu contraseña"
+                        required
+                    >
+
+                </div>
+
+
+                <p
+                    id="mensajeLogin"
+                    class="mensaje-usuario">
+                </p>
+
+
+                <button
+                    type="submit"
+                    class="btn-usuario-principal">
+                    INICIAR SESIÓN
+                </button>
+
+            </form>
+
+
+            <p class="cambiar-formulario">
+
+                ¿No tienes una cuenta?
+
+                <button
+                    type="button"
+                    id="mostrarRegistro">
+                    Crear cuenta
+                </button>
+
+            </p>
+
+        </div>
+
+
+        <!-- ==============================
+                CUENTA ACTIVA
+        =============================== -->
+
+        <div
+            id="cuentaUsuario"
+            style="display:none;">
+
+            <h2>MI CUENTA</h2>
+
+            <div class="usuario-perfil">
+
+                <div class="usuario-avatar">
+                    <img
+                        src="iconos/usuario.svg"
+                        alt="Usuario">
+                </div>
+
+                <h3 id="nombreUsuario">
+                    Usuario
+                </h3>
+
+                <p id="correoUsuario">
+                    correo@ejemplo.com
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="cerrarSesion"
+                class="btn-cerrar-sesion">
+
+                CERRAR SESIÓN
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <footer class="footer">
+
+    <div class="footer-contenido">
+
+        <!-- MARCA -->
+
+        <div class="footer-columna footer-marca">
+
+            <img
+                src="iconos/distopia footer.png"
+                alt="DISTOPIA"
+            >
+
+            <p>
+                Pensada para quienes buscan destacar con prendas
+                auténticas, cómodas y de la mejor calidad. En
+                DISTOPIA[co], no solo diseñamos ropa para la calle,
+                estamos definiendo un nuevo estilo de vida.
+            </p>
+
+        </div>
+
+
+
+        <!-- AYUDA -->
+
+        <div class="footer-columna">
+
+            <h3>AYUDA</h3>
+
+            <a href="#">
+                Contacto
+            </a>
+
+            <a href="#">
+                Envíos
+            </a>
+
+            <a href="#">
+                Cambios y devoluciones
+            </a>
+
+            <a href="#">
+                Preguntas frecuentes
+            </a>
+
+        </div>
+
+
+        <!-- REDES -->
+
+        <div class="footer-columna">
+
+            <h3>SÍGUENOS</h3>
+
+            <a href="#">
+                Instagram
+            </a>
+
+            <a href="#">
+                TikTok
+            </a>
+
+            <a href="#">
+                Facebook
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-linea"></div>
+
+
+    <div class="footer-inferior">
+
+        <p>
+            © 2026 DISTOPIA. Todos los derechos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+/*=========================================================
+                    DISTOPIA
+              SISTEMA GENERAL DE TIENDA
+=========================================================*/
+
+
+/*=========================================================
+                    RECOMENDACIÓN
+=========================================================*/
+
+const recomendacion = document.getElementById("recomendacionFlotante");
+
+let temporizador;
+
+if(recomendacion){
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 600){
+
+            recomendacion.classList.add("mostrar");
+
+            clearTimeout(temporizador);
+
+            temporizador = setTimeout(() => {
+
+                recomendacion.classList.remove("mostrar");
+
+            }, 5000);
+
+        }
+
+    });
+
+}
+
+
+/*=========================================================
+                    VARIABLES CARRITO
+=========================================================*/
+
+let carrito = [];
+
+try{
+
+    carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+}catch(error){
+
+    carrito = [];
+
+    localStorage.removeItem("carrito");
+
+}
+
+
+/*=========================================================
+                    ELEMENTOS HTML
+=========================================================*/
+
+const listaCarrito =
+    document.getElementById("listaCarrito");
+
+const contadorCarrito =
+    document.getElementById("contadorCarrito");
+
+const subtotalHTML =
+    document.getElementById("subtotal");
+
+const descuentoHTML =
+    document.getElementById("descuento");
+
+const envioHTML =
+    document.getElementById("valorEnvio");
+
+const totalHTML =
+    document.getElementById("totalCompra");
+
+const abrirCarrito =
+    document.getElementById("abrirCarrito");
+
+const cerrarCarrito =
+    document.getElementById("cerrarCarrito");
+
+const carritoLateral =
+    document.getElementById("carrito");
+
+const overlay =
+    document.getElementById("overlayCarrito");
+
+
+/*=========================================================
+                    DESCUENTOS
+=========================================================*/
+let descuentoAplicado = 0;
+
+
+/*=========================================================
+                    ENVÍO GRATIS
+=========================================================*/
+
+let costoEnvio = 0;
+
+
+/*=========================================================
+                    ABRIR CARRITO
+=========================================================*/
+
+function abrirCarritoFuncion(){
+
+    if(carritoLateral){
+
+        carritoLateral.classList.add("activo");
+
+    }
+
+    if(overlay){
+
+        overlay.classList.add("mostrar");
+
+    }
+
+}
+
+
+if(abrirCarrito){
+
+    abrirCarrito.addEventListener("click", abrirCarritoFuncion);
+
+}
+
+
+/*=========================================================
+                    CERRAR CARRITO
+=========================================================*/
+
+function cerrarCarritoFuncion(){
+
+    if(carritoLateral){
+
+        carritoLateral.classList.remove("activo");
+
+    }
+
+    if(overlay){
+
+        overlay.classList.remove("mostrar");
+
+    }
+
+}
+
+
+if(cerrarCarrito){
+
+    cerrarCarrito.addEventListener(
+        "click",
+        cerrarCarritoFuncion
+    );
+
+}
+
+
+if(overlay){
+
+    overlay.addEventListener(
+        "click",
+        cerrarCarritoFuncion
+    );
+
+}
+
+
+/*=========================================================
+                    GUARDAR CARRITO
+=========================================================*/
+
+function guardarCarrito(){
+
+    localStorage.setItem(
+        "carrito",
+        JSON.stringify(carrito)
+    );
+
+}
+
+
+/*=========================================================
+                    CONTADOR
+=========================================================*/
+
+function actualizarContador(){
+
+    const cantidadTotal = carrito.reduce(
+
+        (total, producto) => {
+
+            return total + Number(producto.cantidad || 0);
+
+        },
+
+        0
+
+    );
+
+    if(contadorCarrito){
+
+        contadorCarrito.textContent =
+            cantidadTotal;
+
+    }
+
+}
+
+
+/*=========================================================
+                    FORMATO PESOS
+=========================================================*/
+
+function formato(numero){
+
+    return Number(numero || 0).toLocaleString(
+        "es-CO",
+        {
+            style:"currency",
+            currency:"COP",
+            maximumFractionDigits:0
+        }
+    );
+
+}
+
+
+/*=========================================================
+                    CALCULAR SUBTOTAL
+=========================================================*/
+
+function obtenerSubtotal(){
+
+    return carrito.reduce(
+
+        (total, producto) => {
+
+            return total +
+                Number(producto.precio || 0) *
+                Number(producto.cantidad || 0);
+
+        },
+
+        0
+
+    );
+
+}
+
+
+/*=========================================================
+                    CALCULAR TOTAL
+=========================================================*/
+
+function calcularTotal(){
+
+    const subtotal =
+        obtenerSubtotal();
+
+    const descuento =
+        subtotal * descuentoAplicado;
+
+    const total =
+        Math.max(
+            0,
+            subtotal - descuento + costoEnvio
+        );
+
+
+    if(subtotalHTML){
+
+        subtotalHTML.textContent =
+            formato(subtotal);
+
+    }
+
+
+    if(descuentoHTML){
+
+        descuentoHTML.textContent =
+            formato(descuento);
+
+    }
+
+
+    if(envioHTML){
+
+        envioHTML.textContent =
+            "GRATIS";
+
+    }
+
+
+    if(totalHTML){
+
+        totalHTML.textContent =
+            formato(total);
+
+    }
+
+}
+
+
+/*=========================================================
+                    RENDER CARRITO
+=========================================================*/
+
+function renderCarrito(){
+
+    if(!listaCarrito){
+
+        actualizarContador();
+
+        return;
+
+    }
+
+
+    listaCarrito.innerHTML = "";
+
+
+    /*---------------------------------------
+            CARRITO VACÍO
+    ---------------------------------------*/
+
+    if(carrito.length === 0){
+
+        listaCarrito.innerHTML = `
+
+            <div class="carrito-vacio">
+
+                <h3>Tu carrito está vacío</h3>
+
+                <p>
+                    Agrega productos para comenzar
+                    tu compra.
+                </p>
+
+            </div>
+
+        `;
+
+
+        if(subtotalHTML){
+
+            subtotalHTML.textContent =
+                formato(0);
+
+        }
+
+
+        if(descuentoHTML){
+
+            descuentoHTML.textContent =
+                formato(0);
+
+        }
+
+
+        if(envioHTML){
+
+            envioHTML.textContent =
+                "GRATIS";
+
+        }
+
+
+        if(totalHTML){
+
+            totalHTML.textContent =
+                formato(0);
+
+        }
+
+
+        actualizarContador();
+
+        return;
+
+    }
+
+
+    /*---------------------------------------
+            PRODUCTOS
+    ---------------------------------------*/
+
+    carrito.forEach(producto => {
+
+        const cantidad =
+            Number(producto.cantidad || 1);
+
+        const precio =
+            Number(producto.precio || 0);
+
+
+        listaCarrito.insertAdjacentHTML(
+            "beforeend",
+            `
+
+            <article
+                class="item-carrito"
+                data-id="${producto.id}"
+            >
+
+                <img
+                    src="${producto.imagen}"
+                    alt="${producto.nombre}"
+                >
+
+                <div class="info-item">
+
+                    <h4>
+                        ${producto.nombre}
+                    </h4>
+
+                    <small>
+                        ${producto.color || "Negro"}
+                        •
+                        ${producto.talla || "M"}
+                    </small>
+
+                    <p>
+                        ${formato(precio)}
+                    </p>
+
+                    <div class="cantidad">
+
+                        <button
+                            type="button"
+                            class="restar"
+                            data-id="${producto.id}"
+                            aria-label="Disminuir cantidad"
+                        >
+                            −
+                        </button>
+
+                        <span>
+                            ${cantidad}
+                        </span>
+
+                        <button
+                            type="button"
+                            class="sumar"
+                            data-id="${producto.id}"
+                            aria-label="Aumentar cantidad"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="eliminar"
+                    data-id="${producto.id}"
+                    aria-label="Eliminar producto"
+                >
+
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                    >
+
+                        <path
+                            d="M3 6H21"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                        />
+
+                        <path
+                            d="M8 6V4H16V6"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                        />
+
+                        <path
+                            d="M19 6L18 20H6L5 6"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linejoin="round"
+                        />
+
+                    </svg>
+
+                </button>
+
+            </article>
+
+            `
+        );
+
+    });
+
+
+    calcularTotal();
+
+    actualizarContador();
+
+}
+
+
+/*=========================================================
+                EVENTOS DEL CARRITO
+        USAMOS DELEGACIÓN DE EVENTOS
+=========================================================*/
+
+if(listaCarrito){
+
+    listaCarrito.addEventListener(
+        "click",
+        function(e){
+
+            const boton =
+                e.target.closest("button");
+
+            if(!boton) return;
+
+
+            const id =
+                boton.dataset.id;
+
+            if(!id) return;
+
+
+            /*-------------------------------
+                    SUMAR
+            -------------------------------*/
+
+            if(boton.classList.contains("sumar")){
+
+                aumentar(id);
+
+                return;
+
+            }
+
+
+            /*-------------------------------
+                    RESTAR
+            -------------------------------*/
+
+            if(boton.classList.contains("restar")){
+
+                disminuir(id);
+
+                return;
+
+            }
+
+
+            /*-------------------------------
+                    ELIMINAR
+            -------------------------------*/
+
+            if(boton.classList.contains("eliminar")){
+
+                eliminar(id);
+
+                return;
+
+            }
+
+        }
+    );
+
+}
+
+
+/*=========================================================
+                    AUMENTAR
+=========================================================*/
+
+function aumentar(id){
+
+    const producto =
+        carrito.find(
+            item => String(item.id) === String(id)
+        );
+
+
+    if(!producto) return;
+
+
+    producto.cantidad =
+        Number(producto.cantidad || 0) + 1;
+
+
+    guardarCarrito();
+
+    renderCarrito();
+
+}
+
+
+/*=========================================================
+                    DISMINUIR
+=========================================================*/
+
+function disminuir(id){
+
+    const producto =
+        carrito.find(
+            item => String(item.id) === String(id)
+        );
+
+
+    if(!producto) return;
+
+
+    producto.cantidad =
+        Number(producto.cantidad || 0) - 1;
+
+
+    if(producto.cantidad <= 0){
+
+        carrito =
+            carrito.filter(
+                item =>
+                    String(item.id) !== String(id)
+            );
+
+    }
+
+
+    guardarCarrito();
+
+    renderCarrito();
+
+}
+
+
+/*=========================================================
+                    ELIMINAR
+=========================================================*/
+
+function eliminar(id){
+
+    carrito =
+        carrito.filter(
+            item =>
+                String(item.id) !== String(id)
+        );
+
+
+    guardarCarrito();
+
+    renderCarrito();
+
+}
+
+
+/*=========================================================
+                    VACIAR CARRITO
+=========================================================*/
+
+const vaciarCarrito =
+    document.getElementById("vaciarCarrito");
+
+
+if(vaciarCarrito){
+
+    vaciarCarrito.addEventListener(
+        "click",
+        function(){
+
+            carrito = [];
+
+            descuentoAplicado = 0;
+
+            localStorage.removeItem("carrito");
+
+            localStorage.removeItem("descuento");
+
+            renderCarrito();
+
+        }
+    );
+
+}
+
+
+/*=========================================================
+                    CÓDIGOS DESCUENTO
+=========================================================*/
+
+const aplicarBtn =
+    document.getElementById("aplicarDescuento");
+
+const inputCodigo =
+    document.getElementById("codigoDescuento");
+
+const mensajeDescuento =
+    document.getElementById("mensajeDescuento");
+
+
+if(aplicarBtn){
+
+    aplicarBtn.addEventListener(
+        "click",
+        function(){
+
+            const codigo =
+                inputCodigo
+                    ? inputCodigo.value
+                        .trim()
+                        .toUpperCase()
+                    : "";
+
+
+            descuentoAplicado = 0;
+
+
+            /*-------------------------------
+                    DISTOPIA10
+            -------------------------------*/
+
+            if(codigo === "DISTOPIA10"){
+
+                descuentoAplicado = 0.10;
+
+                if(mensajeDescuento){
+
+                    mensajeDescuento.textContent =
+                        "✔ Descuento del 10% aplicado";
+
+                    mensajeDescuento.style.color =
+                        "#16a34a";
+
+                }
+
+            }
+
+
+            /*-------------------------------
+                    PREMIUM20
+            -------------------------------*/
+
+            else if(codigo === "PREMIUM20"){
+
+                descuentoAplicado = 0.20;
+
+                if(mensajeDescuento){
+
+                    mensajeDescuento.textContent =
+                        "✔ Descuento del 20% aplicado";
+
+                    mensajeDescuento.style.color =
+                        "#16a34a";
+
+                }
+
+            }
+
+
+            /*-------------------------------
+                    NEWDROP15
+            -------------------------------*/
+
+            else if(codigo === "NEWDROP15"){
+
+                descuentoAplicado = 0.15;
+
+                if(mensajeDescuento){
+
+                    mensajeDescuento.textContent =
+                        "✔ Descuento del 15% aplicado";
+
+                    mensajeDescuento.style.color =
+                        "#16a34a";
+
+                }
+
+            }
+
+
+            /*-------------------------------
+                    ENVIOFREE
+            -------------------------------*/
+
+            else if(codigo === "ENVIOFREE"){
+
+                costoEnvio = 0;
+
+                if(mensajeDescuento){
+
+                    mensajeDescuento.textContent =
+                        "✔ Envío gratis aplicado";
+
+                    mensajeDescuento.style.color =
+                        "#16a34a";
+
+                }
+
+            }
+
+
+            /*-------------------------------
+                    CÓDIGO INVÁLIDO
+            -------------------------------*/
+
+            else{
+
+                if(mensajeDescuento){
+
+                    mensajeDescuento.textContent =
+                        codigo === ""
+                        ? ""
+                        : "✖ Código inválido";
+
+                    mensajeDescuento.style.color =
+                        "#b30000";
+
+                }
+
+            }
+
+
+            localStorage.setItem(
+                "descuento",
+                descuentoAplicado
+            );
+
+
+            calcularTotal();
+
+        }
+    );
+
+}
+
+/*=========================================================
+                BOTONES COMPRAR PRODUCTOS
+=========================================================*/
+
+/*
+    Usamos delegación de eventos.
+
+    Esto hace que los botones funcionen aunque
+    el contenido de los productos cambie.
+*/
+
+document.addEventListener("click", function(e){
+
+    const boton = e.target.closest(
+        ".agregar-carrito, .btn-comprar"
+    );
+
+    if(!boton) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+
+    const productoHTML =
+        boton.closest(".card-producto");
+
+
+    if(!productoHTML){
+
+        console.error(
+            "No se encontró .card-producto"
+        );
+
+        return;
+
+    }
+
+
+    agregarProductoDesdeHTML(productoHTML);
+
+});
+
+
+/*=========================================================
+            OBTENER PRODUCTO DESDE LA TARJETA
+=========================================================*/
+
+function agregarProductoDesdeHTML(productoHTML){
+
+    const id =
+        productoHTML.dataset.id;
+
+
+    const nombre =
+        productoHTML.dataset.nombre;
+
+
+    const precio =
+        Number(
+            productoHTML.dataset.precio
+        );
+
+
+    const imagen =
+        productoHTML.dataset.imagen;
+
+
+    const talla =
+        productoHTML.dataset.talla || "M";
+
+
+    const color =
+        productoHTML.dataset.color || "Negro";
+
+
+    const stock =
+        Number(
+            productoHTML.dataset.stock || 999
+        );
+
+
+    console.log(
+        "Producto seleccionado:",
+        nombre
+    );
+
+
+    /*
+        Verificamos que todos los datos
+        realmente existan.
+    */
+
+    if(!id){
+
+        console.error(
+            "El producto no tiene data-id"
+        );
+
+        return;
+
+    }
+
+
+    if(!nombre){
+
+        console.error(
+            "El producto no tiene data-nombre"
+        );
+
+        return;
+
+    }
+
+
+    if(!precio){
+
+        console.error(
+            "El producto no tiene data-precio"
+        );
+
+        return;
+
+    }
+
+
+    /*=====================================================
+                    BUSCAR PRODUCTO
+    =====================================================*/
+
+    const productoExistente =
+        carrito.find(
+            producto =>
+                String(producto.id) ===
+                String(id) &&
+
+                producto.talla === talla &&
+
+                producto.color === color
+        );
+
+
+    /*=====================================================
+                SI YA EXISTE
+    =====================================================*/
+
+    if(productoExistente){
+
+        /*
+            Verificar stock
+        */
+
+        if(
+            productoExistente.cantidad >=
+            stock
+        ){
+
+            alert(
+                "No hay más unidades disponibles de este producto."
+            );
+
+            return;
+
+        }
+
+
+        productoExistente.cantidad++;
+
+    }
+
+
+    /*=====================================================
+                SI ES NUEVO
+    =====================================================*/
+
+    else{
+
+        carrito.push({
+
+            id: String(id),
+
+            nombre: nombre,
+
+            precio: precio,
+
+            imagen: imagen,
+
+            talla: talla,
+
+            color: color,
+
+            cantidad: 1,
+
+            stock: stock
+
+        });
+
+    }
+
+
+    /*=====================================================
+                    GUARDAR
+    =====================================================*/
+
+    guardarCarrito();
+
+
+    /*=====================================================
+                    ACTUALIZAR
+    =====================================================*/
+
+    renderCarrito();
+
+
+    actualizarContador();
+
+
+    /*=====================================================
+                ABRIR CARRITO
+    =====================================================*/
+
+    abrirCarritoFuncion();
+
+
+    /*=====================================================
+                    MENSAJE
+    =====================================================*/
+
+    if(toast){
+
+        toast.classList.add(
+            "activo"
+        );
+
+
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "activo"
+                );
+
+            },
+            2500
+        );
+
+    }
+
+}
+
+
+/*=========================================================
+                    MODAL PRODUCTO
+=========================================================*/
+
+const modal =
+    document.getElementById("modalProducto");
+
+const modalImagen =
+    document.getElementById("modalImagen");
+
+const modalNombre =
+    document.getElementById("modalNombre");
+
+const modalPrecio =
+    document.getElementById("modalPrecio");
+
+const cerrarModal =
+    document.getElementById("cerrarModal");
+
+const confirmarAgregar =
+    document.getElementById("confirmarAgregar");
+
+const toast =
+    document.getElementById("toast");
+
+const cantidadModalHTML =
+    document.getElementById("cantidadModal");
+
+const masCantidad =
+    document.getElementById("masCantidad");
+
+const menosCantidad =
+    document.getElementById("menosCantidad");
+
+
+let productoSeleccionado = null;
+
+let cantidadModal = 1;
+
+let tallaSeleccionada = "M";
+
+let colorSeleccionado = "Negro";
+
+
+/*=========================================================
+                    ABRIR MODAL
+=========================================================*/
+
+function abrirModalProducto(card){
+
+    if(!card) return;
+
+
+    const nombre =
+        card.dataset.nombre ||
+        card.querySelector("h3")?.textContent.trim() ||
+        "Producto";
+
+
+    const precio =
+        Number(card.dataset.precio) || 0;
+
+
+    const imagen =
+        card.dataset.imagen ||
+        card.querySelector("img")?.src ||
+        "";
+
+
+    const id =
+        card.dataset.id ||
+        nombre;
+
+
+    productoSeleccionado = {
+
+        id: String(id),
+
+        nombre: nombre,
+
+        precio: precio,
+
+        imagen: imagen,
+
+        talla: "M",
+
+        color: "Negro",
+
+        cantidad: 1
+
+    };
+
+
+    cantidadModal = 1;
+
+    tallaSeleccionada = "M";
+
+    colorSeleccionado = "Negro";
+
+
+    if(cantidadModalHTML){
+
+        cantidadModalHTML.textContent = "1";
+
+    }
+
+
+    if(modalImagen){
+
+        modalImagen.src = imagen;
+
+    }
+
+
+    if(modalNombre){
+
+        modalNombre.textContent = nombre;
+
+    }
+
+
+    if(modalPrecio){
+
+        modalPrecio.textContent =
+            formato(precio);
+
+    }
+
+
+    if(modal){
+
+        modal.classList.add("activo");
+
+    }
+
+}
+
+/*=========================================================
+                    CERRAR MODAL
+=========================================================*/
+
+if(cerrarModal){
+
+    cerrarModal.addEventListener(
+        "click",
+        function(){
+
+            if(modal){
+
+                modal.classList.remove(
+                    "activo"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+if(modal){
+
+    modal.addEventListener(
+        "click",
+        function(e){
+
+            if(e.target === modal){
+
+                modal.classList.remove(
+                    "activo"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/*=========================================================
+                    TALLAS
+=========================================================*/
+
+document.querySelectorAll(
+    ".btn-talla"
+).forEach(btn => {
+
+    btn.addEventListener(
+        "click",
+        function(){
+
+            document.querySelectorAll(
+                ".btn-talla"
+            ).forEach(item => {
+
+                item.classList.remove(
+                    "activo"
+                );
+
+            });
+
+
+            this.classList.add(
+                "activo"
+            );
+
+
+            tallaSeleccionada =
+                this.textContent.trim();
+
+        }
+    );
+
+});
+
+
+/*=========================================================
+                    COLORES
+=========================================================*/
+
+document.querySelectorAll(
+    ".btn-color"
+).forEach(btn => {
+
+    btn.addEventListener(
+        "click",
+        function(){
+
+            document.querySelectorAll(
+                ".btn-color"
+            ).forEach(item => {
+
+                item.classList.remove(
+                    "activo"
+                );
+
+            });
+
+
+            this.classList.add(
+                "activo"
+            );
+
+
+            if(
+                this.classList.contains(
+                    "blanco"
+                )
+            ){
+
+                colorSeleccionado =
+                    "Blanco";
+
+            }
+
+            else if(
+                this.classList.contains(
+                    "negro"
+                )
+            ){
+
+                colorSeleccionado =
+                    "Negro";
+
+            }
+
+            else{
+
+                colorSeleccionado =
+                    "Color seleccionado";
+
+            }
+
+        }
+    );
+
+});
+
+
+/*=========================================================
+                CANTIDAD DEL MODAL
+=========================================================*/
+
+if(masCantidad){
+
+    masCantidad.addEventListener(
+        "click",
+        function(){
+
+            cantidadModal++;
+
+            if(cantidadModalHTML){
+
+                cantidadModalHTML.textContent =
+                    cantidadModal;
+
+            }
+
+        }
+    );
+
+}
+
+
+if(menosCantidad){
+
+    menosCantidad.addEventListener(
+        "click",
+        function(){
+
+            if(cantidadModal > 1){
+
+                cantidadModal--;
+
+            }
+
+
+            if(cantidadModalHTML){
+
+                cantidadModalHTML.textContent =
+                    cantidadModal;
+
+            }
+
+        }
+    );
+
+}
+
+
+/*=========================================================
+                CONFIRMAR PRODUCTO
+=========================================================*/
+
+if(confirmarAgregar){
+
+    confirmarAgregar.addEventListener(
+        "click",
+        function(){
+
+            if(!productoSeleccionado){
+
+                return;
+
+            }
+
+
+            productoSeleccionado.talla =
+                tallaSeleccionada;
+
+            productoSeleccionado.color =
+                colorSeleccionado;
+
+            productoSeleccionado.cantidad =
+                cantidadModal;
+
+
+            const existe =
+                carrito.find(
+                    producto =>
+                        String(producto.id) ===
+                        String(
+                            productoSeleccionado.id
+                        ) &&
+                        producto.talla ===
+                        productoSeleccionado.talla &&
+                        producto.color ===
+                        productoSeleccionado.color
+                );
+
+
+            if(existe){
+
+                existe.cantidad +=
+                    cantidadModal;
+
+            }
+
+            else{
+
+                carrito.push(
+                    productoSeleccionado
+                );
+
+            }
+
+
+            guardarCarrito();
+
+            renderCarrito();
+
+
+            /*-----------------------------------
+                    CERRAR MODAL
+            -----------------------------------*/
+
+            if(modal){
+
+                modal.classList.remove(
+                    "activo"
+                );
+
+            }
+
+
+            /*-----------------------------------
+                    ABRIR CARRITO
+            -----------------------------------*/
+
+            abrirCarritoFuncion();
+
+
+            /*-----------------------------------
+                    TOAST
+            -----------------------------------*/
+
+            if(toast){
+
+                toast.classList.add(
+                    "activo"
+                );
+
+
+                setTimeout(
+                    function(){
+
+                        toast.classList.remove(
+                            "activo"
+                        );
+
+                    },
+                    2500
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/*=========================================================
+                CONTINUAR COMPRA
+=========================================================*/
+
+const finalizar =
+    document.getElementById(
+        "finalizarCompra"
+    );
+
+
+if(finalizar){
+
+    finalizar.addEventListener(
+        "click",
+        function(){
+
+            if(carrito.length === 0){
+
+                alert(
+                    "Tu carrito está vacío."
+                );
+
+                return;
+
+            }
+
+
+            /* Guardamos información
+               para checkout */
+
+            localStorage.setItem(
+                "carrito",
+                JSON.stringify(carrito)
+            );
+
+
+            localStorage.setItem(
+                "descuento",
+                descuentoAplicado
+            );
+
+
+            localStorage.setItem(
+                "envio",
+                "0"
+            );
+
+
+            window.location.href =
+                "checkout.html";
+
+        }
+    );
+
+}
+
+
+/*=========================================================
+                    CARGA INICIAL
+=========================================================*/
+
+renderCarrito();
+
+actualizarContador();
+
+calcularTotal();
+
+
+
+
+
+
+/* =========================================================
+                ELEMENTOS
+========================================================= */
+
+const usuarioBtn =
+    document.getElementById("usuarioBtn");
+
+const modalUsuario =
+    document.getElementById("modalUsuario");
+
+const cerrarUsuario =
+    document.getElementById("cerrarUsuario");
+
+const formRegistro =
+    document.getElementById("formRegistro");
+
+const formLogin =
+    document.getElementById("formLogin");
+
+const registroUsuario =
+    document.getElementById("registroUsuario");
+
+const loginUsuario =
+    document.getElementById("loginUsuario");
+
+const cuentaUsuario =
+    document.getElementById("cuentaUsuario");
+
+const mostrarLogin =
+    document.getElementById("mostrarLogin");
+
+const mostrarRegistro =
+    document.getElementById("mostrarRegistro");
+
+const cerrarSesion =
+    document.getElementById("cerrarSesion");
+
+const mensajeRegistro =
+    document.getElementById("mensajeRegistro");
+
+const mensajeLogin =
+    document.getElementById("mensajeLogin");
+
+const nombreUsuario =
+    document.getElementById("nombreUsuario");
+
+const correoUsuario =
+    document.getElementById("correoUsuario");
+
+
+/* =========================================================
+                ABRIR USUARIO
+========================================================= */
+
+if(usuarioBtn){
+
+    usuarioBtn.addEventListener(
+        "click",
+        function(e){
+
+            e.preventDefault();
+
+            mostrarEstadoUsuario();
+
+            if(modalUsuario){
+
+                modalUsuario.classList.add(
+                    "activo"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                CERRAR USUARIO
+========================================================= */
+
+if(cerrarUsuario){
+
+    cerrarUsuario.addEventListener(
+        "click",
+        function(){
+
+            if(modalUsuario){
+
+                modalUsuario.classList.remove(
+                    "activo"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+            CERRAR AL HACER CLICK AFUERA
+========================================================= */
+
+if(modalUsuario){
+
+    modalUsuario.addEventListener(
+        "click",
+        function(e){
+
+            if(e.target === modalUsuario){
+
+                modalUsuario.classList.remove(
+                    "activo"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                MOSTRAR LOGIN
+========================================================= */
+
+if(mostrarLogin){
+
+    mostrarLogin.addEventListener(
+        "click",
+        function(){
+
+            registroUsuario.style.display =
+                "none";
+
+            loginUsuario.style.display =
+                "block";
+
+            mensajeLogin.textContent = "";
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                MOSTRAR REGISTRO
+========================================================= */
+
+if(mostrarRegistro){
+
+    mostrarRegistro.addEventListener(
+        "click",
+        function(){
+
+            loginUsuario.style.display =
+                "none";
+
+            registroUsuario.style.display =
+                "block";
+
+            mensajeRegistro.textContent = "";
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                    REGISTRO
+========================================================= */
+
+if(formRegistro){
+
+    formRegistro.addEventListener(
+        "submit",
+        function(e){
+
+            e.preventDefault();
+
+
+            const nombre =
+                document
+                .getElementById("registroNombre")
+                .value
+                .trim();
+
+
+            const correo =
+                document
+                .getElementById("registroCorreo")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+            const password =
+                document
+                .getElementById("registroPassword")
+                .value;
+
+
+            /* Validación */
+
+            if(
+                !nombre ||
+                !correo ||
+                !password
+            ){
+
+                mensajeRegistro.textContent =
+                    "Completa todos los campos.";
+
+                mensajeRegistro.style.color =
+                    "#b30000";
+
+                return;
+
+            }
+
+
+            /* Obtener usuarios */
+
+            let usuarios = [];
+
+            try{
+
+                usuarios =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "usuariosDistopia"
+                        )
+                    ) || [];
+
+            }catch(error){
+
+                usuarios = [];
+
+            }
+
+
+            /* Comprobar correo */
+
+            const usuarioExiste =
+                usuarios.some(
+                    usuario =>
+                        usuario.correo === correo
+                );
+
+
+            if(usuarioExiste){
+
+                mensajeRegistro.textContent =
+                    "Este correo ya está registrado.";
+
+                mensajeRegistro.style.color =
+                    "#b30000";
+
+                return;
+
+            }
+
+
+            /* Crear usuario */
+
+            const nuevoUsuario = {
+
+                id:
+                    Date.now(),
+
+                nombre:
+                    nombre,
+
+                correo:
+                    correo,
+
+                password:
+                    password
+
+            };
+
+
+            usuarios.push(
+                nuevoUsuario
+            );
+
+
+            /* Guardar usuarios */
+
+            localStorage.setItem(
+                "usuariosDistopia",
+                JSON.stringify(
+                    usuarios
+                )
+            );
+
+
+            /* Iniciar sesión */
+
+            localStorage.setItem(
+                "usuarioActivoDistopia",
+                JSON.stringify(
+                    nuevoUsuario
+                )
+            );
+
+
+            mensajeRegistro.textContent =
+                "¡Cuenta creada correctamente!";
+
+            mensajeRegistro.style.color =
+                "#16803c";
+
+
+            formRegistro.reset();
+
+
+            /* Actualizar estado */
+
+            setTimeout(
+                function(){
+
+                    mostrarEstadoUsuario();
+
+                },
+                700
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                    LOGIN
+========================================================= */
+
+if(formLogin){
+
+    formLogin.addEventListener(
+        "submit",
+        function(e){
+
+            e.preventDefault();
+
+
+            const correo =
+                document
+                .getElementById("loginCorreo")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+            const password =
+                document
+                .getElementById("loginPassword")
+                .value;
+
+
+            let usuarios = [];
+
+            try{
+
+                usuarios =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "usuariosDistopia"
+                        )
+                    ) || [];
+
+            }catch(error){
+
+                usuarios = [];
+
+            }
+
+
+            /* Buscar usuario */
+
+            const usuarioEncontrado =
+                usuarios.find(
+                    usuario =>
+                        usuario.correo === correo &&
+                        usuario.password === password
+                );
+
+
+            if(!usuarioEncontrado){
+
+                mensajeLogin.textContent =
+                    "Correo o contraseña incorrectos.";
+
+                mensajeLogin.style.color =
+                    "#b30000";
+
+                return;
+
+            }
+
+
+            /* Guardar sesión */
+
+            localStorage.setItem(
+                "usuarioActivoDistopia",
+                JSON.stringify(
+                    usuarioEncontrado
+                )
+            );
+
+
+            mensajeLogin.textContent =
+                "¡Inicio de sesión correcto!";
+
+            mensajeLogin.style.color =
+                "#16803c";
+
+
+            formLogin.reset();
+
+
+            setTimeout(
+                function(){
+
+                    mostrarEstadoUsuario();
+
+                },
+                500
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                MOSTRAR ESTADO
+========================================================= */
+
+function mostrarEstadoUsuario(){
+
+    let usuarioActivo = null;
+
+
+    try{
+
+        usuarioActivo =
+            JSON.parse(
+                localStorage.getItem(
+                    "usuarioActivoDistopia"
+                )
+            );
+
+    }catch(error){
+
+        usuarioActivo = null;
+
+    }
+
+
+    /* No hay sesión */
+
+    if(!usuarioActivo){
+
+        registroUsuario.style.display =
+            "block";
+
+        loginUsuario.style.display =
+            "none";
+
+        cuentaUsuario.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    /* Hay sesión */
+
+    registroUsuario.style.display =
+        "none";
+
+    loginUsuario.style.display =
+        "none";
+
+    cuentaUsuario.style.display =
+        "block";
+
+
+    if(nombreUsuario){
+
+        nombreUsuario.textContent =
+            usuarioActivo.nombre;
+
+    }
+
+
+    if(correoUsuario){
+
+        correoUsuario.textContent =
+            usuarioActivo.correo;
+
+    }
+
+}
+
+
+/* =========================================================
+                    CERRAR SESIÓN
+========================================================= */
+
+if(cerrarSesion){
+
+    cerrarSesion.addEventListener(
+        "click",
+        function(){
+
+            localStorage.removeItem(
+                "usuarioActivoDistopia"
+            );
+
+
+            mostrarEstadoUsuario();
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                COMPROBAR SESIÓN
+========================================================= */
+
+mostrarEstadoUsuario();
+
+/* =========================================================
+                    BUSCADOR DISTOPIA
+========================================================= */
+
+const abrirBuscador = document.getElementById("abrirBuscador");
+const buscadorPanel = document.getElementById("buscadorPanel");
+const cerrarBusqueda = document.getElementById("cerrarBusqueda");
+const buscador = document.getElementById("buscador");
+
+
+/* =========================================================
+                    ABRIR BUSCADOR
+========================================================= */
+
+if (abrirBuscador && buscadorPanel) {
+
+    abrirBuscador.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        buscadorPanel.classList.toggle("activo");
+
+        if (buscadorPanel.classList.contains("activo")) {
+
+            buscador.focus();
+
+        }
+
+    });
+
+}
+
+
+/* =========================================================
+                    CERRAR BUSCADOR
+========================================================= */
+
+if (cerrarBusqueda) {
+
+    cerrarBusqueda.addEventListener("click", function() {
+
+        buscadorPanel.classList.remove("activo");
+
+        buscador.value = "";
+
+    });
+
+}
+</script>
+
+</body>
+
+</html>

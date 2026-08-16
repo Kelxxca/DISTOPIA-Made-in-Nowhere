@@ -1,0 +1,388 @@
+/*=========================================================
+                CHECKOUT DISTOPIA
+=========================================================*/
+
+body{
+    background:#f5f5f5;
+    font-family:'Montserrat',sans-serif;
+}
+
+/* HEADER */
+
+.checkout-header{
+
+    background:#111;
+
+    color:white;
+
+    height:90px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 60px;
+
+}
+
+.checkout-header img{
+
+    width:220px;
+
+}
+
+.volver{
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.volver:hover{
+
+    color:#d00000;
+
+}
+
+/* CONTENEDOR */
+
+.checkout-container{
+
+    width:90%;
+
+    max-width:1450px;
+
+    margin:50px auto;
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:40px;
+
+}
+
+/* FORMULARIO */
+
+.checkout-form{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:45px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.checkout-form h2{
+
+    font-size:1.5rem;
+
+    margin-bottom:25px;
+
+    margin-top:35px;
+
+    font-weight:800;
+
+}
+
+.checkout-form h2:first-child{
+
+    margin-top:0;
+
+}
+
+.grupo{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+
+}
+
+.checkout-form input{
+
+    width:100%;
+
+    height:55px;
+
+    padding:0 18px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    margin-bottom:18px;
+
+    transition:.3s;
+
+}
+
+.checkout-form input:focus{
+
+    border-color:#b30000;
+
+}
+
+/* OPCIONES */
+
+.opcion{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#fafafa;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    margin-bottom:15px;
+
+    cursor:pointer;
+
+    border:1px solid #eee;
+
+}
+
+.opcion:hover{
+
+    border-color:#b30000;
+
+}
+
+/* PAGOS */
+
+.pagos{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+
+}
+
+.pagos label{
+
+    background:#fafafa;
+
+    border:1px solid #eee;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.pagos label:hover{
+
+    border-color:#b30000;
+
+}
+
+/* RESUMEN */
+
+.checkout-resumen{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    height:fit-content;
+
+    position:sticky;
+
+    top:30px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.checkout-resumen h2{
+
+    margin-bottom:30px;
+
+    font-size:1.4rem;
+
+}
+
+/* PRODUCTOS */
+
+.checkout-item{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:20px;
+
+}
+
+.checkout-item img{
+
+    width:85px;
+
+    height:100px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+}
+
+.checkout-item h4{
+
+    font-size:.95rem;
+
+    margin-bottom:8px;
+
+}
+
+.checkout-item p{
+
+    color:#666;
+
+}
+
+/* FILAS */
+
+.fila{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin:18px 0;
+
+}
+
+.total{
+
+    font-size:1.3rem;
+
+    color:#b30000;
+
+    font-weight:800;
+
+}
+
+/* BOTÓN */
+
+.btn-finalizar{
+
+    width:100%;
+
+    height:58px;
+
+    margin-top:30px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#b30000;
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:800;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.btn-finalizar:hover{
+
+    background:#d60000;
+
+    transform:translateY(-2px);
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.checkout-container{
+
+    grid-template-columns:1fr;
+
+}
+
+.checkout-resumen{
+
+    position:static;
+
+}
+
+.grupo{
+
+    grid-template-columns:1fr;
+
+}
+
+.pagos{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.checkout-header{
+
+    padding:20px;
+
+    height:auto;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.checkout-header img{
+
+    width:170px;
+
+}
+
+.checkout-form{
+
+    padding:25px;
+
+}
+
+.checkout-resumen{
+
+    padding:25px;
+
+}
+
+}
